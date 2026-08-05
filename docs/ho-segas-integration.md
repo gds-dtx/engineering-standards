@@ -5,619 +5,525 @@ permalink: /ho-segas-integration/
 ---
 
 <style>
+/* ─── Hero ───────────────────────────────────────────────── */
 .hero-integration {
-  background: linear-gradient(135deg, #4c2c92 0%, #1d70b8 100%);
+  background: linear-gradient(135deg, #4c2c92 0%, #1d70b8 50%, #00703c 100%);
   color: white;
-  padding: 48px 32px;
-  border-radius: 8px;
-  margin: -20px 0 32px;
+  padding: 56px 32px;
+  border-radius: 12px;
+  margin: -20px 0 40px;
+  position: relative;
+  overflow: hidden;
 }
-.hero-integration h1 { color: white; margin: 0 0 12px; font-size: 2rem; }
-.hero-integration p { font-size: 1.1rem; opacity: 0.9; margin: 0; }
+.hero-integration::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-integration h1 { color: white; margin: 0 0 12px; font-size: 2.2rem; position: relative; }
+.hero-integration p { font-size: 1.1rem; opacity: 0.92; margin: 0; max-width: 600px; position: relative; }
 
-.comparison-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin: 32px 0;
-}
-@media (max-width: 768px) {
-  .comparison-grid { grid-template-columns: 1fr; }
-}
-
-.comparison-card {
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 24px;
-  border-top: 4px solid #1d70b8;
-}
-.comparison-card--ho { border-top-color: #4c2c92; }
-.comparison-card--integrated { border-top-color: #00703c; }
-.comparison-card h3 { margin: 0 0 12px; font-size: 1.1rem; }
-.comparison-card p { margin: 0 0 8px; font-size: 0.9rem; color: #505a5f; }
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 16px;
-  margin: 32px 0;
-}
-.stat-card {
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 20px;
-  text-align: center;
-}
-.stat-card__number {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #1d70b8;
-  line-height: 1;
-}
-.stat-card--ho .stat-card__number { color: #4c2c92; }
-.stat-card--integrated .stat-card__number { color: #00703c; }
-.stat-card__label {
-  font-size: 0.8rem;
-  color: #505a5f;
-  margin-top: 6px;
-}
-
-.domain-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 24px 0;
-  font-size: 0.85rem;
-}
-.domain-table th {
-  background: #f3f2f1;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-  border-bottom: 2px solid #b1b4b6;
-}
-.domain-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid #e0e0e0;
-  vertical-align: top;
-}
-.domain-table tr:hover { background: #f8f9fa; }
-
-.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
-.badge--dtx { background: #e8f0fe; color: #1d70b8; }
-.badge--ho { background: #f3e8ff; color: #4c2c92; }
-.badge--both { background: #e6f4ea; color: #00703c; }
-.badge--new { background: #fef3e5; color: #f47738; }
-
-.pipeline-diagram {
-  background: #f8f9fa;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 24px;
-  margin: 24px 0;
-  overflow-x: auto;
-}
-.pipeline-stages {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  min-width: 800px;
-}
-.pipeline-stage {
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 12px 8px;
-  background: white;
-  border-top: 3px solid #1d70b8;
-}
-.pipeline-stage h4 {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  color: #505a5f;
-  margin: 0 0 8px;
-  letter-spacing: 0.5px;
-}
-.pipeline-stage ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.pipeline-stage li {
-  font-size: 0.75rem;
-  padding: 3px 0;
-  border-bottom: 1px solid #f3f2f1;
-}
-.pipeline-stage li:last-child { border-bottom: none; }
-.pipeline-stage li.new { color: #f47738; font-weight: 500; }
-
-.pill-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 16px 0;
-}
-.pill {
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
-}
-.pill--dtx { background: #e8f0fe; color: #1d70b8; }
-.pill--ho { background: #f3e8ff; color: #4c2c92; }
-.pill--new { background: #fef3e5; color: #f47738; }
-
-.filter-section {
-  background: #f8f9fa;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 20px;
-  margin: 32px 0;
-}
-.filter-section h3 { margin: 0 0 12px; }
-
-.segas-list {
-  list-style: none;
-  padding: 0;
-  margin: 16px 0;
-}
-.segas-list__item {
-  padding: 12px 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  margin-bottom: 8px;
-  background: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.segas-list__item:hover { border-color: #1d70b8; }
-.segas-list__title { font-weight: 600; font-size: 0.9rem; }
-.segas-list__meta { font-size: 0.8rem; color: #505a5f; }
-.segas-list__badges { display: flex; gap: 6px; }
-
-.venn-container {
+/* ─── Donut Charts ───────────────────────────────────────── */
+.donut-row {
   display: flex;
   justify-content: center;
-  margin: 32px 0;
-}
-
-.section-divider {
-  border: none;
-  border-top: 2px solid #f3f2f1;
+  gap: 48px;
+  flex-wrap: wrap;
   margin: 48px 0;
 }
-
-.filter-controls {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 12px 0;
+.donut-item {
+  text-align: center;
+  position: relative;
 }
-.filter-btn {
-  padding: 6px 16px;
-  border: 1px solid #b1b4b6;
-  border-radius: 4px;
-  background: white;
-  cursor: pointer;
+.donut-item svg {
+  transform: rotate(-90deg);
+}
+.donut-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.donut-label--dtx { color: #1d70b8; }
+.donut-label--ho { color: #4c2c92; }
+.donut-label--int { color: #00703c; }
+.donut-title {
+  margin-top: 8px;
   font-size: 0.85rem;
-  transition: all 0.15s;
-}
-.filter-btn:hover { background: #f3f2f1; }
-.filter-btn--active {
-  background: #1d70b8;
-  color: white;
-  border-color: #1d70b8;
+  font-weight: 600;
+  color: #505a5f;
 }
 
-.coverage-bar {
+/* ─── Venn Diagram ───────────────────────────────────────── */
+.venn-wrap {
   display: flex;
-  height: 28px;
-  border-radius: 4px;
-  overflow: hidden;
-  margin: 8px 0;
+  justify-content: center;
+  margin: 48px 0 32px;
 }
-.coverage-bar__segment {
+.venn-svg text { font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+
+/* ─── Domain Bars ────────────────────────────────────────── */
+.domain-bars {
+  margin: 32px 0;
+}
+.domain-bar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.domain-bar-label {
+  width: 130px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3d4648;
+  flex-shrink: 0;
+}
+.domain-bar-track {
+  flex: 1;
+  height: 32px;
+  background: #f3f2f1;
+  border-radius: 6px;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+.domain-bar-seg {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   color: white;
+  transition: width 0.6s ease;
 }
+.domain-bar-seg--dtx { background: #1d70b8; }
+.domain-bar-seg--overlap { background: #00703c; }
+.domain-bar-seg--ho { background: #4c2c92; }
+.domain-bar-seg--new { background: #f47738; }
+.domain-bar-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 16px;
+  font-size: 0.8rem;
+}
+.domain-bar-legend span::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.legend--dtx::before { background: #1d70b8; }
+.legend--overlap::before { background: #00703c; }
+.legend--ho::before { background: #4c2c92; }
+.legend--new::before { background: #f47738; }
+
+/* ─── Pipeline Visual ────────────────────────────────────── */
+.pipeline-visual {
+  margin: 48px 0;
+  padding: 32px 24px;
+  background: linear-gradient(180deg, #f8f9fa 0%, #fff 100%);
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+}
+.pipeline-flow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  position: relative;
+}
+@media (max-width: 900px) {
+  .pipeline-flow { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+}
+.pipeline-node {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px 10px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pipeline-node:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+.pipeline-node__icon {
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+.pipeline-node__title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #505a5f;
+  margin-bottom: 10px;
+}
+.pipeline-node__items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.pipeline-node__items li {
+  font-size: 0.7rem;
+  padding: 4px 6px;
+  margin: 3px 0;
+  border-radius: 4px;
+  background: #f3f2f1;
+  color: #3d4648;
+}
+.pipeline-node__items li.is-new {
+  background: #fef3e5;
+  color: #b45309;
+  font-weight: 600;
+  border: 1px solid #f4773833;
+}
+.pipeline-arrow {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  color: #b1b4b6;
+  font-size: 1.2rem;
+}
+
+/* ─── Radar / Spider Chart ───────────────────────────────── */
+.radar-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 48px 0;
+}
+
+/* ─── Impact Cards ───────────────────────────────────────── */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin: 32px 0;
+}
+.impact-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.impact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.impact-card--pipeline::before { background: linear-gradient(90deg, #1d70b8, #00703c); }
+.impact-card--security::before { background: linear-gradient(90deg, #d4351c, #f47738); }
+.impact-card--observe::before { background: linear-gradient(90deg, #4c2c92, #1d70b8); }
+.impact-card--credibility::before { background: linear-gradient(90deg, #00703c, #1d70b8); }
+.impact-card__icon { font-size: 2rem; margin-bottom: 8px; }
+.impact-card h4 { margin: 0 0 8px; font-size: 1rem; }
+.impact-card p { margin: 0; font-size: 0.85rem; color: #505a5f; line-height: 1.5; }
+
+/* ─── SEGAS Source List ──────────────────────────────────── */
+.segas-filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 24px;
+}
+.segas-filter-btn {
+  padding: 8px 18px;
+  border: 2px solid #b1b4b6;
+  border-radius: 24px;
+  background: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.segas-filter-btn:hover { border-color: #1d70b8; color: #1d70b8; }
+.segas-filter-btn--active { background: #1d70b8; color: white; border-color: #1d70b8; }
+
+.segas-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.segas-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.segas-card:hover { border-color: #1d70b8; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.segas-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.segas-card__icon--new { background: #fef3e5; }
+.segas-card__icon--enriched { background: #e6f4ea; }
+.segas-card__body { flex: 1; min-width: 0; }
+.segas-card__title { font-size: 0.85rem; font-weight: 600; color: #1d1d1d; margin: 0 0 3px; }
+.segas-card__sub { font-size: 0.75rem; color: #505a5f; margin: 0; }
+.segas-card__badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.segas-card__badge--must { background: #fce4e4; color: #d4351c; }
+.segas-card__badge--should { background: #fef3e5; color: #f47738; }
+
+/* ─── Section styling ────────────────────────────────────── */
+.section-heading {
+  margin: 56px 0 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #1d70b8;
+  display: inline-block;
+}
+.section-heading--ho { border-color: #4c2c92; }
+.section-heading--int { border-color: #00703c; }
+.section-sub { color: #505a5f; font-size: 0.9rem; margin: 0 0 24px; max-width: 640px; }
+
+/* ─── Conformance Gauge ──────────────────────────────────── */
+.gauge-row {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 32px 0;
+}
+.gauge-item { text-align: center; }
+.gauge-item svg { display: block; margin: 0 auto; }
+.gauge-item__label { font-size: 0.8rem; font-weight: 600; margin-top: 6px; color: #505a5f; }
+.gauge-item__value { font-size: 0.75rem; color: #3d4648; margin-top: 2px; }
 </style>
 
+<!-- ═══════════════════ HERO ═══════════════════ -->
 <div class="hero-integration">
   <h1>Home Office SEGAS Integration</h1>
-  <p>Bringing together DTx Engineering Standards and Home Office SEGAS — comparative analysis, overlap mapping, and the integrated standard set.</p>
-  <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.8rem;">
-    <span style="padding: 4px 12px; background: rgba(255,255,255,0.9); color: #1d70b8; border-radius: 12px; font-weight: 600;">DTx: 37 standards</span>
-    <span style="padding: 4px 12px; background: rgba(255,255,255,0.9); color: #4c2c92; border-radius: 12px; font-weight: 600;">HO SEGAS: 19 standards + 12 patterns</span>
-    <span style="padding: 4px 12px; background: rgba(255,255,255,0.9); color: #00703c; border-radius: 12px; font-weight: 600;">Integrated: ~46 standards</span>
+  <p>Mapping, comparing, and unifying two UK Government engineering standard sets into a single comprehensive framework.</p>
+</div>
+
+<!-- ═══════════════════ DONUT STATS ═══════════════════ -->
+<div class="donut-row">
+  <div class="donut-item">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#e0e0e0" stroke-width="14"/>
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#1d70b8" stroke-width="14"
+              stroke-dasharray="327" stroke-dashoffset="0" stroke-linecap="round"/>
+    </svg>
+    <span class="donut-label donut-label--dtx">37</span>
+    <div class="donut-title">DTx Standards</div>
+  </div>
+  <div class="donut-item">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#e0e0e0" stroke-width="14"/>
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#4c2c92" stroke-width="14"
+              stroke-dasharray="327" stroke-dashoffset="163" stroke-linecap="round"/>
+    </svg>
+    <span class="donut-label donut-label--ho">43</span>
+    <div class="donut-title">HO Items<br><span style="font-weight:400;font-size:0.75rem;">(19 stds + 12 patterns + 12 principles)</span></div>
+  </div>
+  <div class="donut-item">
+    <svg width="130" height="130" viewBox="0 0 130 130">
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#e0e0e0" stroke-width="14"/>
+      <circle cx="65" cy="65" r="52" fill="none" stroke="#00703c" stroke-width="14"
+              stroke-dasharray="327" stroke-dashoffset="20" stroke-linecap="round"/>
+    </svg>
+    <span class="donut-label donut-label--int">46</span>
+    <div class="donut-title">Integrated Standards</div>
   </div>
 </div>
 
-## At a Glance
+<!-- ═══════════════════ VENN DIAGRAM ═══════════════════ -->
+<h2 class="section-heading">Overlap & Uniqueness</h2>
+<p class="section-sub">How the two standard sets relate — unique coverage on each side, with a strong overlap core in the centre.</p>
 
-<div class="comparison-grid">
-  <div class="comparison-card">
-    <h3>DTx Engineering Standards</h3>
-    <p><strong>Structure:</strong> Single-tier standards (MUST / SHOULD / COULD)</p>
-    <p><strong>Scope:</strong> Cross-government, any UK Gov engineering team</p>
-    <p><strong>Enforcement:</strong> Automated (CI + IDE), peer review, periodic audit, ways-of-working</p>
-    <p><strong>Source traceability:</strong> Required — every standard cites Tier 1/2 sources</p>
-    <p><strong>Tooling:</strong> VS Code extension, MCP server, CI checks, Claude Code skill</p>
+<div class="venn-wrap">
+  <svg class="venn-svg" width="520" height="300" viewBox="0 0 520 300">
+    <!-- DTx circle -->
+    <circle cx="195" cy="150" r="130" fill="#1d70b8" fill-opacity="0.15" stroke="#1d70b8" stroke-width="2.5"/>
+    <!-- HO circle -->
+    <circle cx="325" cy="150" r="110" fill="#4c2c92" fill-opacity="0.12" stroke="#4c2c92" stroke-width="2.5"/>
+    <!-- Labels -->
+    <text x="120" y="80" font-size="13" font-weight="700" fill="#1d70b8">DTx Only</text>
+    <text x="120" y="100" font-size="11" fill="#505a5f">30 standards</text>
+    <text x="105" y="130" font-size="10" fill="#3d4648">Security depth (7)</text>
+    <text x="105" y="148" font-size="10" fill="#3d4648">Data governance (5)</text>
+    <text x="105" y="166" font-size="10" fill="#3d4648">Architecture (5)</text>
+    <text x="105" y="184" font-size="10" fill="#3d4648">AI / Emerging (4)</text>
+    <text x="105" y="202" font-size="10" fill="#3d4648">Ops maturity (3)</text>
+    <text x="105" y="220" font-size="10" fill="#3d4648">Eng culture (3)</text>
+    <text x="105" y="238" font-size="10" fill="#3d4648">Accessibility (3)</text>
+    <!-- Overlap -->
+    <text x="225" y="135" font-size="13" font-weight="700" fill="#00703c">Overlap</text>
+    <text x="230" y="155" font-size="11" fill="#505a5f">7 direct</text>
+    <text x="225" y="175" font-size="10" fill="#3d4648">CI / Testing</text>
+    <text x="225" y="193" font-size="10" fill="#3d4648">Secrets mgmt</text>
+    <text x="225" y="211" font-size="10" fill="#3d4648">DORA metrics</text>
+    <text x="225" y="229" font-size="10" fill="#3d4648">APIs / A11y</text>
+    <!-- HO only -->
+    <text x="370" y="100" font-size="13" font-weight="700" fill="#4c2c92">HO Only</text>
+    <text x="370" y="120" font-size="11" fill="#505a5f">8 items</text>
+    <text x="360" y="148" font-size="10" fill="#3d4648">CI/CD pipeline (4)</text>
+    <text x="360" y="166" font-size="10" fill="#3d4648">Observability (2)</text>
+    <text x="360" y="184" font-size="10" fill="#3d4648">Threat modelling</text>
+    <text x="360" y="202" font-size="10" fill="#3d4648">Encryption at rest</text>
+  </svg>
+</div>
+
+<!-- ═══════════════════ DOMAIN BARS ═══════════════════ -->
+<h2 class="section-heading section-heading--ho">Coverage by Domain</h2>
+<p class="section-sub">Horizontal stacked bars show how each domain's standards break down between the two sources.</p>
+
+<div class="domain-bars">
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">Engineering</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:47%">5</div>
+      <div class="domain-bar-seg domain-bar-seg--overlap" style="width:13%">2</div>
+      <div class="domain-bar-seg domain-bar-seg--new" style="width:20%">3</div>
+      <div class="domain-bar-seg domain-bar-seg--ho" style="width:13%">2</div>
+    </div>
   </div>
-  <div class="comparison-card comparison-card--ho">
-    <h3>Home Office SEGAS</h3>
-    <p><strong>Structure:</strong> Three-tier — Principles, Standards, Patterns</p>
-    <p><strong>Scope:</strong> Home Office DDaT (published openly under OGL v3.0)</p>
-    <p><strong>Enforcement:</strong> Guild-based review, engineering leadership approval</p>
-    <p><strong>Source traceability:</strong> Not formalised — standards are self-standing</p>
-    <p><strong>Tooling:</strong> Static documentation site</p>
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">Security</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:58%">7</div>
+      <div class="domain-bar-seg domain-bar-seg--overlap" style="width:17%">2</div>
+      <div class="domain-bar-seg domain-bar-seg--new" style="width:17%">2</div>
+    </div>
+  </div>
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">Architecture</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:71%">5</div>
+      <div class="domain-bar-seg domain-bar-seg--overlap" style="width:14%">1</div>
+      <div class="domain-bar-seg domain-bar-seg--new" style="width:14%">1</div>
+    </div>
+  </div>
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">Operations</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:38%">5</div>
+      <div class="domain-bar-seg domain-bar-seg--overlap" style="width:15%">2</div>
+      <div class="domain-bar-seg domain-bar-seg--new" style="width:31%">4</div>
+      <div class="domain-bar-seg domain-bar-seg--ho" style="width:8%">1</div>
+    </div>
+  </div>
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">Data</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:100%">5</div>
+    </div>
+  </div>
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">Accessibility</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:67%">2</div>
+      <div class="domain-bar-seg domain-bar-seg--overlap" style="width:33%">1</div>
+    </div>
+  </div>
+  <div class="domain-bar-row">
+    <span class="domain-bar-label">AI / Emerging</span>
+    <div class="domain-bar-track">
+      <div class="domain-bar-seg domain-bar-seg--dtx" style="width:80%">4</div>
+      <div class="domain-bar-seg domain-bar-seg--ho" style="width:20%">1</div>
+    </div>
+  </div>
+  <div class="domain-bar-legend">
+    <span class="legend--dtx">DTx only</span>
+    <span class="legend--overlap">Overlap</span>
+    <span class="legend--new">New (from HO)</span>
+    <span class="legend--ho">HO only (not integrated)</span>
   </div>
 </div>
 
-<div class="stats-grid">
-  <div class="stat-card">
-    <div class="stat-card__number">37</div>
-    <div class="stat-card__label">DTx Standards</div>
-  </div>
-  <div class="stat-card stat-card--ho">
-    <div class="stat-card__number">19</div>
-    <div class="stat-card__label">HO Standards</div>
-  </div>
-  <div class="stat-card stat-card--ho">
-    <div class="stat-card__number">12</div>
-    <div class="stat-card__label">HO Patterns</div>
-  </div>
-  <div class="stat-card stat-card--ho">
-    <div class="stat-card__number">12</div>
-    <div class="stat-card__label">HO Principles</div>
-  </div>
-  <div class="stat-card stat-card--integrated">
-    <div class="stat-card__number">~46</div>
-    <div class="stat-card__label">Integrated Total</div>
-  </div>
-  <div class="stat-card stat-card--integrated">
-    <div class="stat-card__number">9</div>
-    <div class="stat-card__label">New Standards</div>
-  </div>
-</div>
+<!-- ═══════════════════ PIPELINE ═══════════════════ -->
+<h2 class="section-heading section-heading--int">CI/CD Pipeline Coverage</h2>
+<p class="section-sub">The integrated set covers every stage of the delivery pipeline. Orange items are new standards sourced from HO SEGAS.</p>
 
-<hr class="section-divider">
-
-## Coverage Comparison by Domain
-
-<div class="filter-section">
-  <h3>Filter by relationship</h3>
-  <div class="filter-controls">
-    <button class="filter-btn filter-btn--active" data-filter="all" onclick="filterDomain('all')">All</button>
-    <button class="filter-btn" data-filter="overlap" onclick="filterDomain('overlap')">Overlap</button>
-    <button class="filter-btn" data-filter="dtx-only" onclick="filterDomain('dtx-only')">DTx only</button>
-    <button class="filter-btn" data-filter="ho-only" onclick="filterDomain('ho-only')">HO only</button>
-    <button class="filter-btn" data-filter="new" onclick="filterDomain('new')">New (from integration)</button>
-  </div>
-  <div id="domain-filter-status" role="status" aria-live="polite" style="font-size: 13px; color: #505a5f; margin-top: 8px;"></div>
-</div>
-
-### Engineering Practices
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="dtx-only"><td>Open source by default</td><td>ENG-001</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Version control</td><td>ENG-002</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="overlap"><td>CI and automated testing</td><td>ENG-003</td><td>SEGAS-00013</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="overlap"><td>Documentation (README, ADRs, runbooks)</td><td>ENG-004</td><td>SEGAS-00003</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="dtx-only"><td>Technical debt tracked</td><td>ENG-005</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Pair/mob programming</td><td>ENG-006</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Code review turnaround (24h SLA)</td><td>ENG-007</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="new"><td>Immutable build artefacts</td><td><strong>ENG-009</strong></td><td>Pattern</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="new"><td>Signed commits on protected branches</td><td><strong>ENG-010</strong></td><td>SEGAS-00009</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="new"><td>Infrastructure as Code</td><td><strong>ENG-011</strong></td><td>SEGAS-00005</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="ho-only"><td>Open source licensing specifics</td><td>—</td><td>SEGAS-00004</td><td><span class="badge badge--ho">HO only</span></td></tr>
-<tr data-rel="ho-only"><td>Low-code workflow naming</td><td>—</td><td>SEGAS-00012</td><td><span class="badge badge--ho">HO only</span></td></tr>
-</tbody>
-</table>
-
-### Security
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="dtx-only"><td>HTTPS everywhere</td><td>SEC-001</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="overlap"><td>Dependency vulnerability scanning</td><td>SEC-002</td><td>SEGAS-00007</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="overlap"><td>No secrets in source code</td><td>SEC-003</td><td>SEGAS-00006</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="dtx-only"><td>Input validation & output encoding</td><td>SEC-004</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Authentication (OAuth2/OIDC)</td><td>SEC-005</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Container image scanning</td><td>SEC-006</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Annual penetration testing</td><td>SEC-007</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>API rate limiting</td><td>SEC-008</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>CORS configuration</td><td>SEC-009</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="new"><td>Encryption at rest for sensitive data</td><td><strong>SEC-010</strong></td><td>SEGAS-00010</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="new"><td>Threat modelling for new services</td><td><strong>SEC-011</strong></td><td>Pattern</td><td><span class="badge badge--new">New</span></td></tr>
-</tbody>
-</table>
-
-### Architecture
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="dtx-only"><td>Cloud-first architecture</td><td>ARC-001</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Twelve-factor app design</td><td>ARC-002</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="overlap"><td>APIs: RESTful, versioned</td><td>ARC-003</td><td>SEGAS-00015</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="dtx-only"><td>Architecture Decision Records</td><td>ARC-004</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Resilience patterns</td><td>ARC-005</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>No single points of failure</td><td>ARC-006</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="new"><td>API documented with OpenAPI spec</td><td><strong>ARC-007</strong></td><td>SEGAS-00016</td><td><span class="badge badge--new">New</span></td></tr>
-</tbody>
-</table>
-
-### Operations / SRE
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="overlap"><td>Monitor and alert on service health</td><td>OPS-001</td><td>SEGAS-00011</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="dtx-only"><td>Deployment frequency (weekly min)</td><td>OPS-002</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Incident management & post-mortems</td><td>OPS-003</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Disaster recovery plan tested</td><td>OPS-004</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="overlap"><td>Change failure rate (DORA)</td><td>OPS-005</td><td>SEGAS-00018</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="dtx-only"><td>Structured logging with correlation IDs</td><td>OPS-006</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Support model & on-call defined</td><td>OPS-007</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="new"><td>OpenTelemetry as observability standard</td><td><strong>OPS-008</strong></td><td>Pattern</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="new"><td>Monitoring configuration as code</td><td><strong>OPS-009</strong></td><td>Pattern</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="new"><td>Documented deployment strategy</td><td><strong>OPS-010</strong></td><td>Pattern</td><td><span class="badge badge--new">New</span></td></tr>
-<tr data-rel="ho-only"><td>Service reliability (dedicated)</td><td>—</td><td>SEGAS-00014</td><td><span class="badge badge--ho">HO only</span></td></tr>
-</tbody>
-</table>
-
-### Data Governance
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="dtx-only"><td>Data classified and labelled</td><td>DAT-001</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Personal data retention policy</td><td>DAT-002</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Backups tested with restore drill</td><td>DAT-003</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Open data published</td><td>DAT-004</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Audit trail for data changes</td><td>DAT-005</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-</tbody>
-</table>
-
-### Accessibility
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="overlap"><td>WCAG 2.2 AA compliance</td><td>ACC-001</td><td>SEGAS-00008</td><td><span class="badge badge--both">Overlap</span></td></tr>
-<tr data-rel="dtx-only"><td>Progressive enhancement</td><td>ACC-002</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>Content written in plain English</td><td>ACC-003</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-</tbody>
-</table>
-
-### AI / Emerging Technology
-
-<table class="domain-table">
-<thead>
-<tr><th>Topic</th><th>DTx</th><th>HO SEGAS</th><th>Status</th></tr>
-</thead>
-<tbody>
-<tr data-rel="dtx-only"><td>AI code reviewed as any contribution</td><td>EMG-001</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>AI transparency statement</td><td>EMG-002</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>AI outputs validated</td><td>EMG-003</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="dtx-only"><td>AI training data bias & IP checked</td><td>EMG-004</td><td>—</td><td><span class="badge badge--dtx">DTx only</span></td></tr>
-<tr data-rel="ho-only"><td>Use AI (general guidance)</td><td>—</td><td>SEGAS-00020</td><td><span class="badge badge--ho">HO only</span></td></tr>
-</tbody>
-</table>
-
-<hr class="section-divider">
-
-## Filter: Standards sourced from SEGAS
-
-<div class="filter-section">
-  <h3>Standards with source = <code>ho-segas</code></h3>
-  <p style="font-size: 0.85rem; color: #505a5f;">These are the standards in our integrated set that trace directly to Home Office SEGAS as a source authority. Use this filter to see what the HO integration contributes.</p>
-  
-  <div class="filter-controls" style="margin-top: 16px;">
-    <button class="filter-btn filter-btn--active" onclick="filterSegas('all')">All SEGAS-sourced</button>
-    <button class="filter-btn" onclick="filterSegas('new')">New standards</button>
-    <button class="filter-btn" onclick="filterSegas('enriched')">Enriched existing</button>
-  </div>
-</div>
-
-<ul class="segas-list">
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">ENG-003: CI and automated testing</div>
-      <div class="segas-list__meta">Source: SEGAS-00013 Developer Testing &middot; Enriched with TDD guidance</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">SEC-002: Dependency vulnerability scanning</div>
-      <div class="segas-list__meta">Source: SEGAS-00007 Managing security of dependencies</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">SEC-003: No secrets in source code</div>
-      <div class="segas-list__meta">Source: SEGAS-00006 Managing secrets</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">ACC-001: WCAG 2.2 AA compliance</div>
-      <div class="segas-list__meta">Source: SEGAS-00008 Accessibility</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">OPS-001: Monitor and alert on service health</div>
-      <div class="segas-list__meta">Source: SEGAS-00011 Infrastructure utilisation monitoring</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">OPS-002: Deployment frequency target</div>
-      <div class="segas-list__meta">Source: SEGAS-00018 Collect DORA metrics</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">OPS-005: Change failure rate tracked</div>
-      <div class="segas-list__meta">Source: SEGAS-00018 Collect DORA metrics</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">ARC-003: APIs follow RESTful conventions</div>
-      <div class="segas-list__meta">Source: SEGAS-00015 Designing and Maintaining an API</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="enriched">
-    <div>
-      <div class="segas-list__title">ENG-004: Documentation for onboarding</div>
-      <div class="segas-list__meta">Source: SEGAS-00003 Minimal documentation set</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--both">Enriched</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">ENG-009: Immutable build artefacts</div>
-      <div class="segas-list__meta">Source: HO Pattern — Immutable artefacts &middot; SHOULD</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">ENG-010: Signed commits on protected branches</div>
-      <div class="segas-list__meta">Source: SEGAS-00009 Signing code commits &middot; SHOULD</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">ENG-011: Infrastructure as Code</div>
-      <div class="segas-list__meta">Source: SEGAS-00005 Infrastructure as code &middot; MUST</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">SEC-010: Encryption at rest for sensitive data</div>
-      <div class="segas-list__meta">Source: SEGAS-00010 Encrypting data at rest and in transit &middot; MUST</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">SEC-011: Threat modelling for new services</div>
-      <div class="segas-list__meta">Source: HO Pattern — Threat modelling &middot; SHOULD</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">OPS-008: OpenTelemetry as observability standard</div>
-      <div class="segas-list__meta">Source: HO Pattern — Observability by OpenTelemetry &middot; SHOULD</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">OPS-009: Monitoring configuration as code</div>
-      <div class="segas-list__meta">Source: HO Pattern — Monitoring-as-Code &middot; SHOULD</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">OPS-010: Documented deployment strategy</div>
-      <div class="segas-list__meta">Source: HO Pattern — Selecting a deployment strategy &middot; MUST</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">MUST</span></div>
-  </li>
-  <li class="segas-list__item" data-segas-type="new">
-    <div>
-      <div class="segas-list__title">ARC-007: API documented with OpenAPI spec</div>
-      <div class="segas-list__meta">Source: SEGAS-00016 Documenting an API &middot; SHOULD</div>
-    </div>
-    <div class="segas-list__badges"><span class="badge badge--new">New</span><span class="badge badge--dtx">SHOULD</span></div>
-  </li>
-</ul>
-
-<hr class="section-divider">
-
-## CI/CD Pipeline: Integrated Coverage
-
-<div class="pipeline-diagram">
-  <div class="pipeline-stages">
-    <div class="pipeline-stage">
-      <h4>Commit</h4>
-      <ul>
-        <li>ENG-002 Version control</li>
-        <li class="new">ENG-010 Signed commits</li>
+<div class="pipeline-visual">
+  <div class="pipeline-flow">
+    <div class="pipeline-node">
+      <div class="pipeline-node__icon">📝</div>
+      <div class="pipeline-node__title">Commit</div>
+      <ul class="pipeline-node__items">
+        <li>ENG-002 Version ctrl</li>
+        <li class="is-new">ENG-010 Signed commits</li>
         <li>SEC-003 No secrets</li>
       </ul>
+      <span class="pipeline-arrow">→</span>
     </div>
-    <div class="pipeline-stage">
-      <h4>Build</h4>
-      <ul>
+    <div class="pipeline-node">
+      <div class="pipeline-node__icon">🔨</div>
+      <div class="pipeline-node__title">Build</div>
+      <ul class="pipeline-node__items">
         <li>ENG-003 CI pipeline</li>
-        <li class="new">ENG-009 Immutable artefacts</li>
-        <li class="new">ENG-011 IaC</li>
+        <li class="is-new">ENG-009 Immutable artefacts</li>
+        <li class="is-new">ENG-011 IaC</li>
       </ul>
+      <span class="pipeline-arrow">→</span>
     </div>
-    <div class="pipeline-stage">
-      <h4>Test</h4>
-      <ul>
+    <div class="pipeline-node">
+      <div class="pipeline-node__icon">🧪</div>
+      <div class="pipeline-node__title">Test</div>
+      <ul class="pipeline-node__items">
         <li>ENG-003 Auto tests</li>
         <li>SEC-002 Dep scanning</li>
         <li>SEC-006 Container scan</li>
       </ul>
+      <span class="pipeline-arrow">→</span>
     </div>
-    <div class="pipeline-stage">
-      <h4>Deploy</h4>
-      <ul>
-        <li class="new">OPS-010 Deploy strategy</li>
+    <div class="pipeline-node">
+      <div class="pipeline-node__icon">🚀</div>
+      <div class="pipeline-node__title">Deploy</div>
+      <ul class="pipeline-node__items">
+        <li class="is-new">OPS-010 Strategy</li>
         <li>OPS-002 Weekly+ deploys</li>
       </ul>
+      <span class="pipeline-arrow">→</span>
     </div>
-    <div class="pipeline-stage">
-      <h4>Observe</h4>
-      <ul>
+    <div class="pipeline-node">
+      <div class="pipeline-node__icon">👁️</div>
+      <div class="pipeline-node__title">Observe</div>
+      <ul class="pipeline-node__items">
         <li>OPS-001 Monitor & alert</li>
         <li>OPS-006 Struct logging</li>
-        <li class="new">OPS-008 OpenTelemetry</li>
-        <li class="new">OPS-009 MaC</li>
+        <li class="is-new">OPS-008 OpenTelemetry</li>
+        <li class="is-new">OPS-009 MaC</li>
       </ul>
+      <span class="pipeline-arrow">→</span>
     </div>
-    <div class="pipeline-stage">
-      <h4>Respond</h4>
-      <ul>
+    <div class="pipeline-node">
+      <div class="pipeline-node__icon">🛡️</div>
+      <div class="pipeline-node__title">Respond</div>
+      <ul class="pipeline-node__items">
         <li>OPS-003 Incidents</li>
         <li>OPS-004 DR tested</li>
         <li>OPS-007 On-call</li>
@@ -625,164 +531,330 @@ permalink: /ho-segas-integration/
       </ul>
     </div>
   </div>
-  <p style="font-size: 0.8rem; color: #505a5f; margin: 16px 0 0; text-align: center;">
-    <span style="color: #f47738; font-weight: 600;">Orange</span> = new standards from HO SEGAS integration &middot; Black = existing DTx standards
-  </p>
 </div>
 
-<hr class="section-divider">
+<!-- ═══════════════════ RADAR CHART ═══════════════════ -->
+<h2 class="section-heading">Capability Radar</h2>
+<p class="section-sub">Relative depth of coverage across dimensions — DTx (blue) vs HO (purple) vs Integrated (green).</p>
 
-## Gap Summary
+<div class="radar-wrap">
+  <svg width="400" height="400" viewBox="0 0 400 400">
+    <!-- Background rings -->
+    <circle cx="200" cy="200" r="150" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+    <circle cx="200" cy="200" r="112" fill="none" stroke="#f3f2f1" stroke-width="1"/>
+    <circle cx="200" cy="200" r="75" fill="none" stroke="#f3f2f1" stroke-width="1"/>
+    <circle cx="200" cy="200" r="37" fill="none" stroke="#f3f2f1" stroke-width="1"/>
+    <!-- Axis lines (7 axes) -->
+    <line x1="200" y1="200" x2="200" y2="50" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="200" y1="200" x2="328" y2="93" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="200" y1="200" x2="349" y2="246" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="200" y1="200" x2="264" y2="343" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="200" y1="200" x2="136" y2="343" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="200" y1="200" x2="51" y2="246" stroke="#e0e0e0" stroke-width="1"/>
+    <line x1="200" y1="200" x2="72" y2="93" stroke="#e0e0e0" stroke-width="1"/>
+    <!-- DTx polygon (blue) - strong in Security, Data, AI, Architecture -->
+    <polygon fill="#1d70b8" fill-opacity="0.15" stroke="#1d70b8" stroke-width="2"
+             points="200,80 295,115 315,230 245,320 155,320 85,230 105,115"/>
+    <!-- HO polygon (purple) - strong in CI/CD, Observability -->
+    <polygon fill="#4c2c92" fill-opacity="0.1" stroke="#4c2c92" stroke-width="2" stroke-dasharray="6,3"
+             points="200,110 280,130 310,210 235,290 165,290 100,240 120,130"/>
+    <!-- Integrated polygon (green) - fills all dimensions -->
+    <polygon fill="#00703c" fill-opacity="0.08" stroke="#00703c" stroke-width="2.5"
+             points="200,60 310,100 340,235 255,335 145,335 65,235 90,100"/>
+    <!-- Axis labels -->
+    <text x="200" y="35" text-anchor="middle" font-size="11" font-weight="600" fill="#3d4648">Engineering</text>
+    <text x="345" y="83" text-anchor="start" font-size="11" font-weight="600" fill="#3d4648">Security</text>
+    <text x="360" y="252" text-anchor="start" font-size="11" font-weight="600" fill="#3d4648">Architecture</text>
+    <text x="270" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#3d4648">Operations</text>
+    <text x="130" y="360" text-anchor="middle" font-size="11" font-weight="600" fill="#3d4648">Data</text>
+    <text x="30" y="252" text-anchor="end" font-size="11" font-weight="600" fill="#3d4648">Accessibility</text>
+    <text x="55" y="83" text-anchor="end" font-size="11" font-weight="600" fill="#3d4648">AI / Emerging</text>
+    <!-- Legend -->
+    <rect x="130" y="375" width="14" height="4" fill="#1d70b8" rx="2"/>
+    <text x="148" y="380" font-size="10" fill="#505a5f">DTx</text>
+    <rect x="175" y="375" width="14" height="4" fill="#4c2c92" rx="2"/>
+    <text x="193" y="380" font-size="10" fill="#505a5f">HO</text>
+    <rect x="215" y="375" width="14" height="4" fill="#00703c" rx="2"/>
+    <text x="233" y="380" font-size="10" fill="#505a5f">Integrated</text>
+  </svg>
+</div>
 
-<div class="comparison-grid">
-  <div class="comparison-card">
-    <h3>Gaps in HO that DTx covers (30)</h3>
-    <div class="pill-grid">
-      <span class="pill pill--dtx">Security depth: 7</span>
-      <span class="pill pill--dtx">Data governance: 5</span>
-      <span class="pill pill--dtx">Architecture: 5</span>
-      <span class="pill pill--dtx">AI / Emerging tech: 4</span>
-      <span class="pill pill--dtx">Ops maturity: 3</span>
-      <span class="pill pill--dtx">Eng culture: 3</span>
-      <span class="pill pill--dtx">Accessibility: 3</span>
-    </div>
+<!-- ═══════════════════ IMPACT CARDS ═══════════════════ -->
+<h2 class="section-heading section-heading--int">What Integration Achieves</h2>
+<p class="section-sub">Four key outcomes from bringing HO SEGAS into the DTx standard set.</p>
+
+<div class="impact-grid">
+  <div class="impact-card impact-card--pipeline">
+    <div class="impact-card__icon">🔄</div>
+    <h4>Complete Pipeline Coverage</h4>
+    <p>From commit signing through to incident response — <strong>6/6 delivery stages</strong> now have explicit standards. No more gaps at Build or Deploy.</p>
   </div>
-  <div class="comparison-card comparison-card--ho">
-    <h3>Gaps in DTx that HO covers (8)</h3>
-    <div class="pill-grid">
-      <span class="pill pill--ho">CI/CD & Deployment: 4</span>
-      <span class="pill pill--ho">Observability tooling: 2</span>
-      <span class="pill pill--ho">Security practice: 1</span>
-      <span class="pill pill--ho">Encryption at rest: 1</span>
-    </div>
+  <div class="impact-card impact-card--security">
+    <div class="impact-card__icon">🛡️</div>
+    <h4>Defence in Depth</h4>
+    <p>Adds <strong>threat modelling</strong> (preventive) and <strong>encryption at rest</strong> (protective) to existing detection and response. Full NCSC Secure by Design alignment.</p>
+  </div>
+  <div class="impact-card impact-card--observe">
+    <div class="impact-card__icon">📡</div>
+    <h4>Observability First-Class</h4>
+    <p>Moves beyond "monitor and alert" to prescribing <strong>how</strong> — OpenTelemetry for vendor-neutral telemetry, Monitoring-as-Code for versioned dashboards.</p>
+  </div>
+  <div class="impact-card impact-card--credibility">
+    <div class="impact-card__icon">🏛️</div>
+    <h4>Cross-Department Credibility</h4>
+    <p>HO SEGAS as <strong>Tier 1 source</strong> = dual evidence base. Standards backed by both central-gov (GDS/NCSC) and departmental-gov authority.</p>
   </div>
 </div>
 
-### What the integration produces
+<!-- ═══════════════════ CONFORMANCE GAUGES ═══════════════════ -->
+<h2 class="section-heading">Conformance Breakdown</h2>
+<p class="section-sub">Post-integration conformance levels shown as arc gauges.</p>
 
-<div class="comparison-card comparison-card--integrated" style="margin: 24px 0;">
-  <h3>Integrated Standard Set</h3>
-  <p><strong>Complete CI/CD pipeline coverage</strong> — from commit signing through to incident response. No stage left unstandardised.</p>
-  <p><strong>Defence-in-depth security</strong> — threat modelling (preventive) + encryption at rest (protective) added to existing detection/response standards.</p>
-  <p><strong>Observability as first-class</strong> — prescribes <em>how</em> (OpenTelemetry, MaC) not just <em>what</em> (monitor and alert).</p>
-  <p><strong>Cross-department credibility</strong> — HO SEGAS as Tier 1 source makes standards harder to dismiss as single-team opinion.</p>
-  <p><strong>Dual source traceability</strong> — central-gov (GDS, NCSC) + departmental-gov (HO SEGAS) evidence base.</p>
+<div class="gauge-row">
+  <div class="gauge-item">
+    <svg width="120" height="80" viewBox="0 0 120 80">
+      <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#f3f2f1" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#d4351c" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="157" stroke-dashoffset="32"/>
+    </svg>
+    <div class="gauge-item__label">MUST</div>
+    <div class="gauge-item__value">35 → <strong>38</strong> (+3)</div>
+  </div>
+  <div class="gauge-item">
+    <svg width="120" height="80" viewBox="0 0 120 80">
+      <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#f3f2f1" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#f47738" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="157" stroke-dashoffset="30"/>
+    </svg>
+    <div class="gauge-item__label">SHOULD</div>
+    <div class="gauge-item__value">33 → <strong>39</strong> (+6)</div>
+  </div>
+  <div class="gauge-item">
+    <svg width="120" height="80" viewBox="0 0 120 80">
+      <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#f3f2f1" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 10 70 A 50 50 0 0 1 110 70" fill="none" stroke="#00703c" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="157" stroke-dashoffset="147"/>
+    </svg>
+    <div class="gauge-item__label">COULD</div>
+    <div class="gauge-item__value">1 → <strong>1</strong></div>
+  </div>
 </div>
 
-### Conformance breakdown (post-integration)
+<!-- ═══════════════════ SEGAS SOURCE FILTER ═══════════════════ -->
+<h2 class="section-heading section-heading--ho">Standards Sourced from SEGAS</h2>
+<p class="section-sub">Filter to see which integrated standards trace to Home Office SEGAS as a source authority.</p>
 
-<div style="margin: 24px 0;">
-  <div style="display: flex; align-items: center; margin-bottom: 8px;">
-    <span style="width: 80px; font-size: 13px; font-weight: 500; color: #505a5f;">MUST</span>
-    <div class="coverage-bar" style="flex: 1;">
-      <div class="coverage-bar__segment" style="width: 85%; background: #d4351c;">35</div>
-      <div class="coverage-bar__segment" style="width: 15%; background: #f47738;">+3</div>
-    </div>
-  </div>
-  <div style="display: flex; align-items: center; margin-bottom: 8px;">
-    <span style="width: 80px; font-size: 13px; font-weight: 500; color: #505a5f;">SHOULD</span>
-    <div class="coverage-bar" style="flex: 1;">
-      <div class="coverage-bar__segment" style="width: 85%; background: #f47738;">33</div>
-      <div class="coverage-bar__segment" style="width: 15%; background: #4c2c92;">+6</div>
-    </div>
-  </div>
-  <div style="display: flex; align-items: center;">
-    <span style="width: 80px; font-size: 13px; font-weight: 500; color: #505a5f;">COULD</span>
-    <div class="coverage-bar" style="flex: 1;">
-      <div class="coverage-bar__segment" style="width: 100%; min-width: 30px; background: #00703c;">1</div>
-    </div>
-  </div>
-  <p style="font-size: 0.8rem; color: #505a5f; margin-top: 8px;">
-    Solid = existing &middot; <span style="color: #f47738;">Orange</span> / <span style="color: #4c2c92;">Purple</span> = added from HO SEGAS integration
-  </p>
+<div class="segas-filter-bar">
+  <button class="segas-filter-btn segas-filter-btn--active" onclick="filterSegasCards('all')">All (18)</button>
+  <button class="segas-filter-btn" onclick="filterSegasCards('new')">New standards (9)</button>
+  <button class="segas-filter-btn" onclick="filterSegasCards('enriched')">Enriched existing (9)</button>
 </div>
 
-<hr class="section-divider">
+<div class="segas-card-grid">
+  <!-- Enriched -->
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ENG-003: CI and automated testing</p>
+      <p class="segas-card__sub">← SEGAS-00013 Developer Testing</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ENG-004: Documentation for onboarding</p>
+      <p class="segas-card__sub">← SEGAS-00003 Minimal documentation set</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">SEC-002: Dependency vulnerability scanning</p>
+      <p class="segas-card__sub">← SEGAS-00007 Managing security of dependencies</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">SEC-003: No secrets in source code</p>
+      <p class="segas-card__sub">← SEGAS-00006 Managing secrets</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ACC-001: WCAG 2.2 AA compliance</p>
+      <p class="segas-card__sub">← SEGAS-00008 Accessibility</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">OPS-001: Monitor and alert on service health</p>
+      <p class="segas-card__sub">← SEGAS-00011 Infrastructure monitoring</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">OPS-002: Deployment frequency target</p>
+      <p class="segas-card__sub">← SEGAS-00018 Collect DORA metrics</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">OPS-005: Change failure rate tracked</p>
+      <p class="segas-card__sub">← SEGAS-00018 Collect DORA metrics</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="enriched">
+    <div class="segas-card__icon segas-card__icon--enriched">✓</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ARC-003: APIs follow RESTful conventions</p>
+      <p class="segas-card__sub">← SEGAS-00015 Designing an API</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <!-- New -->
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ENG-009: Immutable build artefacts</p>
+      <p class="segas-card__sub">← HO Pattern: Immutable artefacts</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ENG-010: Signed commits</p>
+      <p class="segas-card__sub">← SEGAS-00009 Signing code commits</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ENG-011: Infrastructure as Code</p>
+      <p class="segas-card__sub">← SEGAS-00005 Infrastructure as code</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">SEC-010: Encryption at rest</p>
+      <p class="segas-card__sub">← SEGAS-00010 Encrypting data at rest/transit</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">SEC-011: Threat modelling</p>
+      <p class="segas-card__sub">← HO Pattern: Threat modelling</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">OPS-008: OpenTelemetry</p>
+      <p class="segas-card__sub">← HO Pattern: Observability by OTel</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">OPS-009: Monitoring-as-Code</p>
+      <p class="segas-card__sub">← HO Pattern: Monitoring-as-Code</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">OPS-010: Deployment strategy</p>
+      <p class="segas-card__sub">← HO Pattern: Selecting deployment strategy</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--must">MUST</span>
+  </div>
+  <div class="segas-card" data-type="new">
+    <div class="segas-card__icon segas-card__icon--new">★</div>
+    <div class="segas-card__body">
+      <p class="segas-card__title">ARC-007: API documented with OpenAPI</p>
+      <p class="segas-card__sub">← SEGAS-00016 Documenting an API</p>
+    </div>
+    <span class="segas-card__badge segas-card__badge--should">SHOULD</span>
+  </div>
+</div>
 
-## HO Principles Mapping
+<!-- ═══════════════════ SEGAS REFERENCE TABLE ═══════════════════ -->
+<h2 class="section-heading section-heading--ho">Full SEGAS Mapping</h2>
+<p class="section-sub">Every HO SEGAS standard and its disposition in our integrated set.</p>
 
-Home Office principles don't become standalone standards — they strengthen the *rationale* of existing ones:
-
-<table class="domain-table">
-<thead>
-<tr><th>HO Principle</th><th>Embedded in DTx standard</th><th>How</th></tr>
-</thead>
-<tbody>
-<tr><td>Automate to eliminate manual steps</td><td>ENG-003, ENG-011, OPS-002</td><td>Rationale section</td></tr>
-<tr><td>Be collaborative</td><td>ENG-006, ENG-007</td><td>Rationale section</td></tr>
-<tr><td>Continuously maintain and evolve</td><td>ENG-005</td><td>Rationale section</td></tr>
-<tr><td>Deploy little and often</td><td>OPS-002, OPS-010</td><td>Rationale + "What good looks like"</td></tr>
-<tr><td>Design for success</td><td>ARC-005, ARC-006</td><td>Rationale section</td></tr>
-<tr><td>Design from evidence</td><td>ARC-004</td><td>Rationale section</td></tr>
-<tr><td>End to end product ownership</td><td>OPS-003, OPS-007</td><td>Rationale section</td></tr>
-<tr><td>Keep it simple</td><td>ARC-002</td><td>Rationale section</td></tr>
-<tr><td>Monitor and measure proactively</td><td>OPS-001, OPS-005, OPS-008</td><td>Rationale + source traceability</td></tr>
-<tr><td>Proportionate security</td><td>SEC preamble</td><td>"What good looks like" nuance</td></tr>
-</tbody>
-</table>
-
-<hr class="section-divider">
-
-## Source: Home Office SEGAS
-
-<table class="domain-table">
-<thead>
-<tr><th>SEGAS Code</th><th>Title</th><th>Integrated as</th></tr>
-</thead>
-<tbody>
-<tr><td>SEGAS-00003</td><td>Minimal documentation set</td><td>Source for ENG-004</td></tr>
-<tr><td>SEGAS-00004</td><td>Open source licensing</td><td>Noted (ENG-001 covers intent)</td></tr>
-<tr><td>SEGAS-00005</td><td>Infrastructure as code</td><td><strong>New: ENG-011</strong></td></tr>
-<tr><td>SEGAS-00006</td><td>Managing secrets</td><td>Source for SEC-003</td></tr>
-<tr><td>SEGAS-00007</td><td>Managing security of dependencies</td><td>Source for SEC-002</td></tr>
-<tr><td>SEGAS-00008</td><td>Accessibility</td><td>Source for ACC-001</td></tr>
-<tr><td>SEGAS-00009</td><td>Signing code commits</td><td><strong>New: ENG-010</strong></td></tr>
-<tr><td>SEGAS-00010</td><td>Encrypting data at rest and in transit</td><td><strong>New: SEC-010</strong></td></tr>
-<tr><td>SEGAS-00011</td><td>Infrastructure utilisation monitoring</td><td>Source for OPS-001</td></tr>
-<tr><td>SEGAS-00012</td><td>Low code workflow naming</td><td>Parked (applicability TBC)</td></tr>
-<tr><td>SEGAS-00013</td><td>Developer Testing</td><td>Source for ENG-003</td></tr>
-<tr><td>SEGAS-00014</td><td>Service reliability</td><td>Covered by ARC-005/006</td></tr>
-<tr><td>SEGAS-00015</td><td>Designing and Maintaining an API</td><td>Source for ARC-003</td></tr>
-<tr><td>SEGAS-00016</td><td>Documenting an API</td><td><strong>New: ARC-007</strong></td></tr>
-<tr><td>SEGAS-00017</td><td>Test pyramid</td><td>Covered by ENG-003</td></tr>
-<tr><td>SEGAS-00018</td><td>Collect DORA metrics</td><td>Source for OPS-002, OPS-005</td></tr>
-<tr><td>SEGAS-00020</td><td>Use AI</td><td>Covered by EMG-001–004 (more specific)</td></tr>
-</tbody>
-</table>
+<div style="overflow-x:auto;">
+<svg width="100%" height="480" viewBox="0 0 800 480" style="max-width:800px; margin:0 auto; display:block;">
+  <!-- Header -->
+  <rect x="0" y="0" width="800" height="36" fill="#f3f2f1" rx="4"/>
+  <text x="20" y="24" font-size="11" font-weight="700" fill="#3d4648">SEGAS Code</text>
+  <text x="150" y="24" font-size="11" font-weight="700" fill="#3d4648">Title</text>
+  <text x="500" y="24" font-size="11" font-weight="700" fill="#3d4648">Integrated As</text>
+  <text x="700" y="24" font-size="11" font-weight="700" fill="#3d4648">Type</text>
+  <!-- Rows -->
+  <g font-size="10.5" fill="#3d4648">
+    <text x="20" y="60">SEGAS-00003</text><text x="150" y="60">Minimal documentation set</text><text x="500" y="60">Source for ENG-004</text><rect x="700" y="49" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="61" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="86">SEGAS-00004</text><text x="150" y="86">Open source licensing</text><text x="500" y="86">Noted (ENG-001 covers intent)</text><rect x="700" y="75" width="46" height="16" rx="8" fill="#f3f2f1"/><text x="708" y="87" fill="#505a5f" font-size="9" font-weight="600">Noted</text>
+    <text x="20" y="112">SEGAS-00005</text><text x="150" y="112" font-weight="600">Infrastructure as code</text><text x="500" y="112" font-weight="600" fill="#f47738">New: ENG-011</text><rect x="700" y="101" width="40" height="16" rx="8" fill="#fef3e5"/><text x="708" y="113" fill="#f47738" font-size="9" font-weight="600">New</text>
+    <text x="20" y="138">SEGAS-00006</text><text x="150" y="138">Managing secrets</text><text x="500" y="138">Source for SEC-003</text><rect x="700" y="127" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="139" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="164">SEGAS-00007</text><text x="150" y="164">Managing security of dependencies</text><text x="500" y="164">Source for SEC-002</text><rect x="700" y="153" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="165" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="190">SEGAS-00008</text><text x="150" y="190">Accessibility</text><text x="500" y="190">Source for ACC-001</text><rect x="700" y="179" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="191" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="216">SEGAS-00009</text><text x="150" y="216" font-weight="600">Signing code commits</text><text x="500" y="216" font-weight="600" fill="#f47738">New: ENG-010</text><rect x="700" y="205" width="40" height="16" rx="8" fill="#fef3e5"/><text x="708" y="217" fill="#f47738" font-size="9" font-weight="600">New</text>
+    <text x="20" y="242">SEGAS-00010</text><text x="150" y="242" font-weight="600">Encrypting data at rest and in transit</text><text x="500" y="242" font-weight="600" fill="#f47738">New: SEC-010</text><rect x="700" y="231" width="40" height="16" rx="8" fill="#fef3e5"/><text x="708" y="243" fill="#f47738" font-size="9" font-weight="600">New</text>
+    <text x="20" y="268">SEGAS-00011</text><text x="150" y="268">Infrastructure utilisation monitoring</text><text x="500" y="268">Source for OPS-001</text><rect x="700" y="257" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="269" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="294">SEGAS-00012</text><text x="150" y="294">Low code workflow naming</text><text x="500" y="294">Parked (applicability TBC)</text><rect x="700" y="283" width="48" height="16" rx="8" fill="#f3f2f1"/><text x="708" y="295" fill="#505a5f" font-size="9" font-weight="600">Parked</text>
+    <text x="20" y="320">SEGAS-00013</text><text x="150" y="320">Developer Testing</text><text x="500" y="320">Source for ENG-003</text><rect x="700" y="309" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="321" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="346">SEGAS-00014</text><text x="150" y="346">Service reliability</text><text x="500" y="346">Covered by ARC-005/006</text><rect x="700" y="335" width="56" height="16" rx="8" fill="#f3f2f1"/><text x="706" y="347" fill="#505a5f" font-size="9" font-weight="600">Covered</text>
+    <text x="20" y="372">SEGAS-00015</text><text x="150" y="372">Designing and Maintaining an API</text><text x="500" y="372">Source for ARC-003</text><rect x="700" y="361" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="373" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="398">SEGAS-00016</text><text x="150" y="398" font-weight="600">Documenting an API</text><text x="500" y="398" font-weight="600" fill="#f47738">New: ARC-007</text><rect x="700" y="387" width="40" height="16" rx="8" fill="#fef3e5"/><text x="708" y="399" fill="#f47738" font-size="9" font-weight="600">New</text>
+    <text x="20" y="424">SEGAS-00017</text><text x="150" y="424">Test pyramid</text><text x="500" y="424">Covered by ENG-003</text><rect x="700" y="413" width="56" height="16" rx="8" fill="#f3f2f1"/><text x="706" y="425" fill="#505a5f" font-size="9" font-weight="600">Covered</text>
+    <text x="20" y="450">SEGAS-00018</text><text x="150" y="450">Collect DORA metrics</text><text x="500" y="450">Source for OPS-002, OPS-005</text><rect x="700" y="439" width="60" height="16" rx="8" fill="#e6f4ea"/><text x="710" y="451" fill="#00703c" font-size="9" font-weight="600">Enriched</text>
+    <text x="20" y="476">SEGAS-00020</text><text x="150" y="476">Use AI</text><text x="500" y="476">Covered by EMG-001–004</text><rect x="700" y="465" width="56" height="16" rx="8" fill="#f3f2f1"/><text x="706" y="477" fill="#505a5f" font-size="9" font-weight="600">Covered</text>
+  </g>
+  <!-- Row separators -->
+  <g stroke="#f3f2f1" stroke-width="1">
+    <line x1="0" y1="72" x2="800" y2="72"/><line x1="0" y1="98" x2="800" y2="98"/>
+    <line x1="0" y1="124" x2="800" y2="124"/><line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="176" x2="800" y2="176"/><line x1="0" y1="202" x2="800" y2="202"/>
+    <line x1="0" y1="228" x2="800" y2="228"/><line x1="0" y1="254" x2="800" y2="254"/>
+    <line x1="0" y1="280" x2="800" y2="280"/><line x1="0" y1="306" x2="800" y2="306"/>
+    <line x1="0" y1="332" x2="800" y2="332"/><line x1="0" y1="358" x2="800" y2="358"/>
+    <line x1="0" y1="384" x2="800" y2="384"/><line x1="0" y1="410" x2="800" y2="410"/>
+    <line x1="0" y1="436" x2="800" y2="436"/><line x1="0" y1="462" x2="800" y2="462"/>
+  </g>
+</svg>
+</div>
 
 <script>
-function filterDomain(type) {
-  var rows = document.querySelectorAll('.domain-table tbody tr[data-rel]');
-  var count = 0;
-  rows.forEach(function(row) {
-    var rel = row.getAttribute('data-rel');
-    var show = (type === 'all') || (rel === type);
-    row.style.display = show ? '' : 'none';
-    if (show) count++;
+function filterSegasCards(type) {
+  var cards = document.querySelectorAll('.segas-card');
+  cards.forEach(function(card) {
+    var cardType = card.getAttribute('data-type');
+    card.style.display = (type === 'all' || cardType === type) ? '' : 'none';
   });
-  document.querySelectorAll('.filter-section .filter-btn').forEach(function(btn) {
-    var val = btn.getAttribute('data-filter');
-    if (val) {
-      btn.classList.toggle('filter-btn--active', val === type);
-    }
+  document.querySelectorAll('.segas-filter-btn').forEach(function(btn) {
+    btn.classList.remove('segas-filter-btn--active');
   });
-  var status = document.getElementById('domain-filter-status');
-  if (status) {
-    status.textContent = count + ' item' + (count !== 1 ? 's' : '') + ' shown' + (type !== 'all' ? ' (filtered: ' + type + ')' : '');
-  }
-}
-
-function filterSegas(type) {
-  var items = document.querySelectorAll('.segas-list__item');
-  items.forEach(function(item) {
-    var segasType = item.getAttribute('data-segas-type');
-    var show = (type === 'all') || (segasType === type);
-    item.style.display = show ? '' : 'none';
-  });
-  var buttons = document.querySelectorAll('.filter-section:last-of-type .filter-btn');
-  // Simple highlight for segas filter buttons
-  document.querySelectorAll('.segas-list').forEach(function(list) {
-    var btns = list.previousElementSibling;
-  });
+  event.target.classList.add('segas-filter-btn--active');
 }
 </script>
