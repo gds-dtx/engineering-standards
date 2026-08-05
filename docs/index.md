@@ -45,10 +45,13 @@ title: Engineering Standards
     <span class="filters__label" id="source-label">Source</span>
     <div class="filters__buttons" role="group" aria-labelledby="source-label">
       <button class="filter-btn filter-btn--active" data-filter-group="source" data-filter-value="all" aria-pressed="true" onclick="filterBySource('all')">All</button>
-      {% assign sources = site.standards | map: "source" | compact | uniq | sort %}
-      {% for src in sources %}
-      <button class="filter-btn" data-filter-group="source" data-filter-value="{{ src }}" aria-pressed="false" onclick="filterBySource('{{ src }}')">{{ src }}</button>
-      {% endfor %}
+      <button class="filter-btn" data-filter-group="source" data-filter-value="gds" aria-pressed="false" onclick="filterBySource('gds')">GDS</button>
+      <button class="filter-btn" data-filter-group="source" data-filter-value="ncsc" aria-pressed="false" onclick="filterBySource('ncsc')">NCSC</button>
+      <button class="filter-btn" data-filter-group="source" data-filter-value="owasp" aria-pressed="false" onclick="filterBySource('owasp')">OWASP</button>
+      <button class="filter-btn" data-filter-group="source" data-filter-value="dora" aria-pressed="false" onclick="filterBySource('dora')">DORA</button>
+      <button class="filter-btn" data-filter-group="source" data-filter-value="ho-segas" aria-pressed="false" onclick="filterBySource('ho-segas')">HO SEGAS</button>
+      <button class="filter-btn" data-filter-group="source" data-filter-value="govuk" aria-pressed="false" onclick="filterBySource('govuk')">Gov.uk</button>
+      <button class="filter-btn" data-filter-group="source" data-filter-value="other" aria-pressed="false" onclick="filterBySource('other')">Other</button>
     </div>
   </div>
 </div>
@@ -110,6 +113,23 @@ var activeCategory = 'all';
 var activeEnforcement = 'all';
 var activeSource = 'all';
 
+var sourceGroups = {
+  'gds': ['gds-service-standard', 'gds-api-standards'],
+  'ncsc': ['ncsc-secure-by-design', 'ncsc-secure-design', 'ncsc-supply-chain-security'],
+  'owasp': ['owasp-top-10'],
+  'dora': ['dora-metrics'],
+  'ho-segas': ['ho-segas'],
+  'govuk': ['technology-code-of-practice', 'government-security-classifications', 'public-sector-bodies-accessibility-regulations', 'uk-gdpr', 'cddo-ai-guidance'],
+  'other': ['12-factor-app', 'python-best-practices', 'java-best-practices', 'typescript-best-practices', 'typescript-eslint-docs', 'spring-best-practices', 'react-best-practices', 'django-deployment-checklist', 'org-internal-standards']
+};
+
+function matchesSourceGroup(src, group) {
+  if (group === 'all') return true;
+  var members = sourceGroups[group];
+  if (!members) return false;
+  return members.indexOf(src) !== -1;
+}
+
 function applyFilters() {
   var count = 0;
   document.querySelectorAll('.standards-list__item').forEach(function(item) {
@@ -120,7 +140,7 @@ function applyFilters() {
     var show = (activeConformance === 'all' || conf === activeConformance) &&
                (activeCategory === 'all' || cat === activeCategory) &&
                (activeEnforcement === 'all' || enf.indexOf(activeEnforcement) !== -1) &&
-               (activeSource === 'all' || src === activeSource);
+               matchesSourceGroup(src, activeSource);
     item.style.display = show ? '' : 'none';
     if (show) count++;
   });

@@ -25,6 +25,7 @@ trusted_domains:
   # Government, legislation, international standards bodies.
 
   - gov.uk                  # UK Government (Technology Code of Practice, Service Standard, GDS)
+  - engineering.homeoffice.gov.uk  # Home Office DDaT Engineering (SEGAS standards and patterns)
   - legislation.gov.uk      # UK legislation (Accessibility Regs, Equality Act, DPA)
   - ncsc.gov.uk             # National Cyber Security Centre (Secure by Design)
   - data.gov.uk             # UK Government open data portal

@@ -83,7 +83,7 @@ standards:
       role: any
       platform: any
     category: ARC
-    source: 12-factor
+    source: 12-factor-app
     tags: [config, stateless, portability]
 
   - id: OPS-001
@@ -459,3 +459,102 @@ standards:
     category: ENG
     source: dora-metrics
     tags: [code-review, collaboration, flow, delivery]
+
+  - id: ENG-009
+    title: Immutable build artefacts
+    conformance: SHOULD
+    enforcement: [automated, peer-review]
+    applies_to:
+      role: any
+      platform: any
+    category: ENG
+    source: ho-segas
+    tags: [ci-cd, artefacts, deployment, immutability]
+
+  - id: ENG-010
+    title: Signed commits on protected branches
+    conformance: SHOULD
+    enforcement: [automated, peer-review]
+    applies_to:
+      role: any
+      platform: any
+    category: ENG
+    source: ho-segas
+    tags: [git, signing, supply-chain, integrity]
+
+  - id: ENG-011
+    title: Infrastructure as Code
+    conformance: MUST
+    enforcement: [automated, peer-review, periodic-audit]
+    applies_to:
+      role: any
+      platform: any
+    category: ENG
+    source: ho-segas
+    tags: [iac, terraform, infrastructure, reproducibility]
+
+  - id: SEC-010
+    title: Encryption at rest for sensitive data
+    conformance: MUST
+    enforcement: [automated, periodic-audit]
+    applies_to:
+      role: any
+      platform: any
+    category: SEC
+    source: ho-segas
+    tags: [encryption, data-at-rest, security, key-management]
+
+  - id: SEC-011
+    title: Threat modelling for new services
+    conformance: SHOULD
+    enforcement: [periodic-audit, peer-review]
+    applies_to:
+      role: any
+      platform: any
+    category: SEC
+    source: ho-segas
+    tags: [threat-modelling, security, design, risk]
+
+  - id: OPS-008
+    title: OpenTelemetry as observability standard
+    conformance: SHOULD
+    enforcement: [peer-review, automated]
+    applies_to:
+      role: any
+      platform: any
+    category: OPS
+    source: ho-segas
+    tags: [opentelemetry, observability, traces, metrics, logs]
+
+  - id: OPS-009
+    title: Monitoring configuration as code
+    conformance: SHOULD
+    enforcement: [automated, peer-review]
+    applies_to:
+      role: any
+      platform: any
+    category: OPS
+    source: ho-segas
+    tags: [monitoring, dashboards, alerting, code, versioned]
+
+  - id: OPS-010
+    title: Documented deployment strategy
+    conformance: MUST
+    enforcement: [periodic-audit, automated, ways-of-working]
+    applies_to:
+      role: any
+      platform: any
+    category: OPS
+    source: ho-segas
+    tags: [deployment, strategy, blue-green, canary, rolling]
+
+  - id: ARC-007
+    title: API documented with OpenAPI specification
+    conformance: SHOULD
+    enforcement: [automated, peer-review]
+    applies_to:
+      role: any
+      platform: any
+    category: ARC
+    source: ho-segas
+    tags: [api, openapi, documentation, contracts]
