@@ -40,6 +40,17 @@ title: Engineering Standards
       {% endfor %}
     </div>
   </div>
+
+  <div class="filters__group">
+    <span class="filters__label" id="source-label">Source</span>
+    <div class="filters__buttons" role="group" aria-labelledby="source-label">
+      <button class="filter-btn filter-btn--active" data-filter-group="source" data-filter-value="all" aria-pressed="true" onclick="filterBySource('all')">All</button>
+      {% assign sources = site.standards | map: "source" | compact | uniq | sort %}
+      {% for src in sources %}
+      <button class="filter-btn" data-filter-group="source" data-filter-value="{{ src }}" aria-pressed="false" onclick="filterBySource('{{ src }}')">{{ src }}</button>
+      {% endfor %}
+    </div>
+  </div>
 </div>
 
 <div class="category-key">
@@ -69,7 +80,7 @@ title: Engineering Standards
   <ul class="standards-list">
     {% assign sorted_items = group.items | sort: "standard_id" %}
     {% for standard in sorted_items %}
-    <li class="standards-list__item" data-conformance="{{ standard.conformance }}" data-category="{{ standard.category }}" data-enforcement="{{ standard.enforcement }}">
+    <li class="standards-list__item" data-conformance="{{ standard.conformance }}" data-category="{{ standard.category }}" data-enforcement="{{ standard.enforcement }}" data-source="{{ standard.source }}">
       <a href="{{ standard.url | relative_url }}" class="standards-list__link">
         {{ standard.standard_id }}: {{ standard.title }}
       </a>
@@ -97,6 +108,7 @@ title: Engineering Standards
 var activeConformance = 'all';
 var activeCategory = 'all';
 var activeEnforcement = 'all';
+var activeSource = 'all';
 
 function applyFilters() {
   var count = 0;
@@ -104,9 +116,11 @@ function applyFilters() {
     var conf = item.dataset.conformance || '';
     var cat = item.dataset.category || '';
     var enf = item.dataset.enforcement || '';
+    var src = item.dataset.source || '';
     var show = (activeConformance === 'all' || conf === activeConformance) &&
                (activeCategory === 'all' || cat === activeCategory) &&
-               (activeEnforcement === 'all' || enf.indexOf(activeEnforcement) !== -1);
+               (activeEnforcement === 'all' || enf.indexOf(activeEnforcement) !== -1) &&
+               (activeSource === 'all' || src === activeSource);
     item.style.display = show ? '' : 'none';
     if (show) count++;
   });
@@ -122,7 +136,8 @@ function applyFilters() {
 function filterByConformance(val) { activeConformance = val; applyFilters(); }
 function filterByCategory(val) { activeCategory = val; applyFilters(); }
 function filterByEnforcement(val) { activeEnforcement = val; applyFilters(); }
-function clearAllFilters() { activeConformance = 'all'; activeCategory = 'all'; activeEnforcement = 'all'; applyFilters(); }
+function filterBySource(val) { activeSource = val; applyFilters(); }
+function clearAllFilters() { activeConformance = 'all'; activeCategory = 'all'; activeEnforcement = 'all'; activeSource = 'all'; applyFilters(); }
 
 function updateButtons() {
   document.querySelectorAll('[data-filter-group]').forEach(function(btn) {
@@ -130,7 +145,8 @@ function updateButtons() {
     var val = btn.dataset.filterValue;
     var active = (group === 'conformance' && val === activeConformance) ||
                  (group === 'category' && val === activeCategory) ||
-                 (group === 'enforcement' && val === activeEnforcement);
+                 (group === 'enforcement' && val === activeEnforcement) ||
+                 (group === 'source' && val === activeSource);
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     btn.classList.toggle('filter-btn--active', active);
   });
