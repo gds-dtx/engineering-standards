@@ -1,6 +1,6 @@
 title: UK Government Engineering Standards
 description: Machine-readable, context-aware engineering standards
-baseurl: "/Engineering_standards"
+baseurl: "/engineering-standards"
 url: "https://gds-dtx.github.io"
 theme: minima
 plugins:
