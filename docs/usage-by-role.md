@@ -16,7 +16,7 @@ Add one workflow file to your service repo. The standards are pulled at runtime:
 # .github/workflows/standards.yml
 jobs:
   compliance:
-    uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1.1.0
+    uses: gds-dtx/engineering-standards/.github/workflows/compliance.yml@v1.1.0
     with:
       role: engineer
       platform: python   # or java, node, etc.
@@ -27,7 +27,7 @@ Every PR now checks compliance automatically.
 ### See what applies and how to comply
 
 ```bash
-git clone https://github.com/gds-dtx/Engineering_standards.git
+git clone https://github.com/gds-dtx/engineering-standards.git
 cd Engineering_standards && pip install pyyaml
 python scripts/onboarding.py --role engineer --platform python
 ```

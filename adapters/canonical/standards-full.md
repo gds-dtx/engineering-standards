@@ -77,4 +77,4 @@ Ask yourself: would this code pass `python scripts/check_compliance.py`? If not,
 
 ## Source
 
-From the [UK Government Engineering Standards](https://github.com/gds-dtx/Engineering_standards) repository.
+From the [UK Government Engineering Standards](https://github.com/gds-dtx/engineering-standards) repository.

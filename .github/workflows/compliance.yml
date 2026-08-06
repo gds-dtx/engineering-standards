@@ -5,7 +5,7 @@ name: Standards Compliance Check
 #
 #   jobs:
 #     compliance:
-#       uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1.1.0
+#       uses: gds-dtx/engineering-standards/.github/workflows/compliance.yml@v1.1.0
 #       with:
 #         role: engineer
 #         platform: python
@@ -53,7 +53,7 @@ jobs:
       - name: Checkout standards
         uses: actions/checkout@v4
         with:
-          repository: gds-dtx/Engineering_standards
+          repository: gds-dtx/engineering-standards
           path: standards
           token: ${{ secrets.GITHUB_TOKEN }}
 

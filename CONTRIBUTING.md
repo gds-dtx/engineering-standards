@@ -16,7 +16,7 @@ The scaffold handles everything:
 
 All you do after: **fill in the TODOs and open a PR.**
 
-**Non-technical?** Use the [GitHub Issue form](https://github.com/gds-dtx/Engineering_standards/issues/new?template=new-standard.yml) — a bot creates the PR for you.
+**Non-technical?** Use the [GitHub Issue form](https://github.com/gds-dtx/engineering-standards/issues/new?template=new-standard.yml) — a bot creates the PR for you.
 
 ## Who does what
 

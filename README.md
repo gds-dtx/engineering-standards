@@ -2,11 +2,11 @@
 
 > This file is read by AI coding tools (Codex, Copilot, Cursor, Windsurf, Claude Code, Kiro) via symlinks. It serves both human developers and AI agents.
 
-Machine-readable, context-aware engineering standards for UK Government digital services. 69 standards across 5 modules, queryable by role, platform, and enforcement type.
+Machine-readable, context-aware engineering standards for UK Government digital services. 78 standards across 5 modules, queryable by role, platform, and enforcement type.
 
 > **Status: MVP / Draft** — not yet adopted by teams. Being developed in the open for feedback.
 >
-> **Browse the standards:** https://gds-dtx.github.io/Engineering_standards/about/
+> **Browse the standards:** https://gds-dtx.github.io/engineering-standards/
 
 ```
 Layer 0 — Source frameworks (GDS, NCSC, DORA, OWASP, WCAG, etc.)
@@ -25,7 +25,7 @@ Layer 4 — Consumers (CI/CD, VS Code extension, onboarding, MCP server)
 ### Auto mode
 
 ```bash
-git clone https://github.com/gds-dtx/Engineering_standards.git
+git clone https://github.com/gds-dtx/engineering-standards.git
 cd Engineering_standards && pip install pyyaml
 
 python scripts/suggest_standards.py --repo-path /path/to/your-service
@@ -53,7 +53,7 @@ code --install-extension uk-gov-engineering-standards-1.1.0.vsix
 # .github/workflows/standards.yml
 jobs:
   compliance:
-    uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1.1.0
+    uses: gds-dtx/engineering-standards/.github/workflows/compliance.yml@v1.1.0
     with:
       role: engineer
       platform: python   # or java, typescript, any
@@ -81,7 +81,7 @@ All paths are symlinks to generated output in [`adapters/`](adapters/README.md).
 
 | Module | Standards | Focus |
 |--------|-----------|-------|
-| [core](modules/core/) | 41 | Security, ops, architecture, data, accessibility, AI |
+| [core](modules/core/) | 50 | Security, ops, architecture, data, accessibility, AI |
 | [python](modules/python/) | 10 | Python + Django + Flask |
 | [java](modules/java/) | 8 | Java + Spring Boot |
 | [typescript](modules/typescript/) | 8 | TypeScript + React + Node |
@@ -91,11 +91,13 @@ See [modules/README.md](modules/README.md) for how to create your own.
 
 ## Conformance and enforcement
 
-| Conformance | Meaning |
-|-------------|---------|
-| **MUST** | Non-negotiable. Exceptions require an [exemption](docs/exemptions.md). |
-| **SHOULD** | Expected unless justified. |
-| **COULD** | Recommended. |
+Each standard's conformance level is determined by the [classification rubric](docs/classification-rubric.md) — a 5-factor scoring matrix covering legal obligation, source tier, security impact, source convergence, and enforceability.
+
+| Conformance | Count | Meaning |
+|-------------|:-----:|---------|
+| **MUST** | 38 | Non-negotiable. Exceptions require an [exemption](docs/exemptions.md). |
+| **SHOULD** | 39 | Expected unless justified. |
+| **COULD** | 1 | Recommended. |
 
 | Enforcement | When |
 |-------------|------|
@@ -108,8 +110,11 @@ See [modules/README.md](modules/README.md) for how to create your own.
 
 | Document | What it covers |
 |----------|---------------|
+| [docs/classification-rubric.md](docs/classification-rubric.md) | Why each standard is MUST/SHOULD/COULD — scoring methodology |
+| [docs/compliance-assessment.md](docs/compliance-assessment.md) | Team compliance assessment framework (0-3 maturity levels) |
+| [docs/methodology.md](docs/methodology.md) | How standards are derived from sources |
 | [docs/usage-by-role.md](docs/usage-by-role.md) | Workflows per role (engineer, tech lead, security, delivery) |
-| [docs/sources.md](docs/sources.md) | Source frameworks, synthesis methodology |
+| [docs/sources.md](docs/sources.md) | Source frameworks and traceability |
 | [docs/versioning.md](docs/versioning.md) | Version policy, pinning, migration windows |
 | [docs/testing.md](docs/testing.md) | Test strategy and CI pipelines |
 | [docs/exemptions.md](docs/exemptions.md) | Waiver process for MUST standards |
@@ -137,6 +142,6 @@ All changes require a PR. CI must pass. 1 maintainer approval required.
 | PR + CI + approval | ✅ Enforced |
 | Force pushes | ❌ Blocked |
 | Trusted sources gate | ✅ [allowlist](scripts/trusted_sources.yaml) |
-| Versioned releases | ✅ [v1.1.0](https://github.com/gds-dtx/Engineering_standards/releases/tag/v1.1.0) |
+| Versioned releases | ✅ [v1.1.0](https://github.com/gds-dtx/engineering-standards/releases/tag/v1.1.0) |
 
 See [docs/versioning.md](docs/versioning.md) for release policy.

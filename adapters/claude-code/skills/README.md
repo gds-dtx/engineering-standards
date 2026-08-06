@@ -11,7 +11,7 @@ This repo has two types of Claude Code skill, serving different audiences.
 **Install in another project:**
 ```bash
 mkdir -p .claude/skills
-curl -sL https://raw.githubusercontent.com/gds-dtx/Engineering_standards/main/.claude/skills/uk-gov-standards.md \
+curl -sL https://raw.githubusercontent.com/gds-dtx/engineering-standards/main/.claude/skills/uk-gov-standards.md \
   -o .claude/skills/uk-gov-standards.md
 ```
 

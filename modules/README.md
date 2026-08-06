@@ -6,13 +6,13 @@ Standards are organised into **modules** — pluggable rule packs that can be mi
 
 | Module | Description | Standards | Also checked in IDE |
 |--------|-------------|-----------|---------------------|
-| [core](core/) | Cross-cutting UK Gov engineering standards | 41 | SEC-001, SEC-003 |
+| [core](core/) | Cross-cutting UK Gov engineering standards | 50 | SEC-001, SEC-003 |
 | [python](python/) | Python + Django + Flask | 10 | PY-001, PY-003, PY-004, PY-005, PY-006, PY-008 |
 | [java](java/) | Java + Spring Boot | 8 | JV-002, JV-003, JV-006 |
 | [typescript](typescript/) | TypeScript + React + Node | 8 | TS-001, TS-002, TS-004 |
 | [org-example](org-example/) | Example showing how an org adds custom rules | 2 | ORG-001, ORG-002 |
 
-**Total: 69 standards** across 5 modules.
+**Total: 78 standards** across 5 modules.
 
 ## Using modules
 
@@ -87,7 +87,9 @@ Same format as the core index. Each entry needs: `id`, `title`, `conformance`, `
 
 ### standards/*.md
 
-Same format as core standards: YAML frontmatter + Standard + Rationale + What good looks like + Enforcement + Source traceability.
+Same format as core standards: YAML frontmatter + Standard + Derivation + Rationale + What good looks like + Enforcement + Source traceability.
+
+Optional frontmatter field `relates_to: [ID, ID]` links to related standards across modules (see [classification rubric](../docs/classification-rubric.md) for the scoring methodology).
 
 See [docs/sources.md](../docs/sources.md) for the traceability format, synthesis methodology, and list of approved source frameworks.
 

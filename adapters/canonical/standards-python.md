@@ -17,4 +17,4 @@ Standards that apply when writing python code for UK Government digital services
 
 ## Source
 
-From the [UK Government Engineering Standards](https://github.com/gds-dtx/Engineering_standards) repository.
+From the [UK Government Engineering Standards](https://github.com/gds-dtx/engineering-standards) repository.

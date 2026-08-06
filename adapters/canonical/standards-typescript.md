@@ -15,4 +15,4 @@ Standards that apply when writing typescript code for UK Government digital serv
 
 ## Source
 
-From the [UK Government Engineering Standards](https://github.com/gds-dtx/Engineering_standards) repository.
+From the [UK Government Engineering Standards](https://github.com/gds-dtx/engineering-standards) repository.

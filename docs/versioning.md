@@ -29,10 +29,10 @@ When a major version is released:
 
 ```yaml
 # Pin to a specific version
-uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1.0.0
+uses: gds-dtx/engineering-standards/.github/workflows/compliance.yml@v1.0.0
 
 # Track latest minor/patch within a major (get refinements automatically)
-uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1
+uses: gds-dtx/engineering-standards/.github/workflows/compliance.yml@v1
 ```
 
 ### VS Code extension
@@ -43,7 +43,7 @@ Each release includes a `.vsix` tagged to the version. Teams install the version
 
 ```bash
 # Clone a specific version
-git clone --branch v1.0.0 https://github.com/gds-dtx/Engineering_standards.git
+git clone --branch v1.0.0 https://github.com/gds-dtx/engineering-standards.git
 ```
 
 ## How compliance is stated

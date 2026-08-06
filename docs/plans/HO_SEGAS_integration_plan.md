@@ -2,7 +2,7 @@
 
 **Branch:** `Eng_HO_Segas_Integrate`  
 **Source:** https://engineering.homeoffice.gov.uk/  
-**Target repo:** `gds-dtx/Engineering_standards`  
+**Target repo:** `gds-dtx/engineering-standards`  
 **Date:** 2026-08-05  
 **Companion document:** [Comparison: DTx vs HO SEGAS](HO_SEGAS_comparison.md)
 
