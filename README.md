@@ -1,5 +1,7 @@
 # UK Government Engineering Standards
 
+> This file is read by AI coding tools (Codex, Copilot, Cursor, Windsurf, Claude Code, Kiro) via symlinks. It serves both human developers and AI agents.
+
 Machine-readable, context-aware engineering standards for UK Government digital services. 69 standards across 5 modules, queryable by role, platform, and enforcement type.
 
 > **Status: MVP / Draft** — not yet adopted by teams. Being developed in the open for feedback.

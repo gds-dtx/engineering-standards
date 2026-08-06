@@ -1,7 +1,7 @@
 title: UK Government Engineering Standards
 description: Machine-readable, context-aware engineering standards
 baseurl: "/Engineering_standards"
-url: "https://bv90dsit.github.io"
+url: "https://gds-dtx.github.io"
 theme: minima
 plugins:
   - jekyll-seo-tag

@@ -1,6 +1,11 @@
 # MCP Server — UK Government Engineering Standards
 
-Exposes the standards library to AI coding agents via the [Model Context Protocol](https://modelcontextprotocol.io/). Any MCP-compatible client (Claude Code, Cursor, custom agents) can query standards and check code in real time.
+Exposes the standards library to AI coding agents via the [Model Context Protocol](https://modelcontextprotocol.io/). Any MCP-compatible client (Claude Code, Cursor, Kiro, custom agents) can query standards and check code in real time.
+
+**Quick start:**
+```bash
+pip install mcp && python3 mcp-server/server.py
+```
 
 ## What it provides
 

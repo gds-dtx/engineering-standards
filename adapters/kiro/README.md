@@ -30,7 +30,7 @@ Kiro supports MCP servers. For active querying and compliance checks, add to you
 ```json
 {
   "mcpServers": {
-    "engineering-standards": {
+    "uk-gov-standards": {
       "command": "python3",
       "args": ["mcp-server/server.py"]
     }

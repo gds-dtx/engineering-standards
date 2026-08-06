@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from standards_lib.query import query_standards
 
-REPO_URL = "https://github.com/bv90dsit/Engineering_standards"
+REPO_URL = "https://github.com/gds-dtx/Engineering_standards"
 
 
 def main() -> None:

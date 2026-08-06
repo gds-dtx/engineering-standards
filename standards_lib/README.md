@@ -60,3 +60,17 @@ json_str = to_json(results)
 - `query_standards(module="nonexistent")` raises `ValueError` with available module names
 - `get_standard("FAKE-999")` raises `FileNotFoundError`
 - Malformed YAML in a module prints a warning to stderr and skips that module (doesn't crash)
+
+```python
+from standards_lib.query import query_standards, get_standard
+
+try:
+    query_standards(module="nonexistent")
+except ValueError as e:
+    print(e)  # "Module 'nonexistent' not found. Available: ['core', 'java', 'python', 'typescript']"
+
+try:
+    get_standard("FAKE-999")
+except FileNotFoundError as e:
+    print(e)  # "Standard file not found for ID: FAKE-999. Searched modules: [...]"
+```

@@ -238,7 +238,7 @@ def main() -> None:
     if not args.dry_run:
         print(f"\n{'='*50}")
         print(f"  Release {args.version} complete!")
-        print(f"  https://github.com/bv90dsit/Engineering_standards/releases/tag/{args.version}")
+        print(f"  https://github.com/gds-dtx/Engineering_standards/releases/tag/{args.version}")
         print(f"{'='*50}")
 
     print(f"\n⚠️  Before announcing: review these docs are still accurate:")

@@ -2,6 +2,8 @@
 
 Standards for TypeScript frontends and Node.js services. Apply these alongside core.
 
+**Applies when:** editing `**/*.ts` or `**/*.tsx` files
+
 ## Standards
 
 | ID | Standard | Level | Enforcement | Why it exists |

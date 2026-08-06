@@ -2,7 +2,7 @@
 
 A reusable, self-contained D3.js force-directed graph for visualising relationships between sources and the things they inform (standards, requirements, policies, etc.).
 
-**[Live example →](https://bv90dsit.github.io/Engineering_standards/sources-graph/)**
+**[Live example →](https://gds-dtx.github.io/Engineering_standards/sources-graph/)**
 
 ## Quick start
 

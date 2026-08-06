@@ -15,7 +15,7 @@ curl -sL https://raw.githubusercontent.com/gds-dtx/Engineering_standards/main/.c
   -o .claude/skills/uk-gov-standards.md
 ```
 
-**How it stays current:** Generated automatically by `scripts/build_skill.py` from the standards index. Run that script after adding or changing standards — CI verifies it's up to date.
+**How it stays current:** Generated automatically by `scripts/build_adapters.py` from the standards index. Run that script after adding or changing standards — CI verifies it's up to date.
 
 ---
 
@@ -57,7 +57,7 @@ Steps for Claude to follow when invoked.
 After adding or modifying standards:
 
 ```bash
-python scripts/build_skill.py
+python scripts/build_adapters.py
 ```
 
 This regenerates `.claude/skills/uk-gov-standards.md` from the current index.

@@ -156,7 +156,7 @@ def suggest(repo: Path) -> None:
     print()
     print(f"    jobs:")
     print(f"      compliance:")
-    print(f"        uses: bv90dsit/Engineering_standards/.github/workflows/compliance.yml@v1.0.0")
+    print(f"        uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1.0.0")
     print(f"        with:")
     print(f"          role: engineer")
     print(f"          platform: {platform}")

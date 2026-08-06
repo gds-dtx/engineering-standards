@@ -2,6 +2,8 @@
 
 Standards for Java services using Spring Boot. Apply these alongside core.
 
+**Applies when:** editing `**/*.java` files
+
 ## Standards
 
 | ID | Standard | Level | Enforcement | Why it exists |

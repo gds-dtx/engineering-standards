@@ -2,6 +2,8 @@
 
 Standards for Python services including Django and Flask. Apply these alongside core.
 
+**Applies when:** editing `**/*.py` files
+
 ## Standards
 
 | ID | Standard | Level | Enforcement | Why it exists |

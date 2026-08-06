@@ -104,8 +104,8 @@ Tests the full pipeline that CI and Pages deploy rely on:
 | `built_standards_have_required_frontmatter` | layout + render_with_liquid present | Jekyll renders them correctly |
 | `built_standards_wrapped_in_raw` | Body wrapped in raw/endraw | Liquid syntax in code examples doesn't break the build |
 | `graph_data_matches_traceability` | Graph nodes match actual sources | The visual graph is truthful |
-| `skill_generates_without_error` | build_skill.py exits 0 | Skill generation isn't broken |
-| `skill_output_exists` | .claude/skills/uk-gov-standards.md created | The file developers install actually exists |
+| `adapters_generate_without_error` | build_adapters.py exits 0 | Adapter generation isn't broken |
+| `adapter_outputs_exist` | adapters/canonical/standards-full.md created | The files AI tools read actually exist |
 
 ---
 
