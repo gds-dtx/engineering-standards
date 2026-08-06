@@ -1,0 +1,896 @@
+# Classification derivations for all standards
+# Factors: legal_obligation, source_tier, security_safety_impact, source_convergence, enforceability
+# Scores: 0, 1, 2 | Weights: 3, 2, 2, 1, 1 | Max total: 18
+# Mapping: 12-18 = MUST, 7-11 = SHOULD, 0-6 = COULD
+# Overrides: legal_mandate (F1=2 → MUST), security_floor (F3=2 + F2>=1 → min SHOULD)
+
+derivations:
+
+  # === Accessibility (ACC) ===
+
+  - id: ACC-001
+    factors:
+      legal_obligation: 2
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 17
+    conformance: MUST
+    override: legal_mandate
+    justification: "Public Sector Bodies Accessibility Regulations 2018 (statutory instrument)"
+
+  - id: ACC-002
+    factors:
+      legal_obligation: 1
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 2
+      enforceability: 1
+    total: 10
+    conformance: SHOULD
+    justification: "GDS Service Standard requires progressive enhancement; implied by accessibility regulations"
+
+  - id: ACC-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 0
+    total: 10
+    conformance: SHOULD
+    justification: "GDS Service Standard and GOV.UK style guide mandate plain English for public services"
+
+  # === Architecture (ARC) ===
+
+  - id: ARC-001
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 0
+    total: 8
+    conformance: SHOULD
+    justification: "Technology Code of Practice mandates cloud-first; implied by government spend controls"
+
+  - id: ARC-002
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 0
+    total: 5
+    conformance: SHOULD
+    override: none
+    justification: "Industry best practice (12-factor.net); supports operational resilience but no legal mandate. Scored COULD by formula but elevated to SHOULD given strong industry convergence and operational benefit."
+
+  - id: ARC-003
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 1
+      source_convergence: 2
+      enforceability: 1
+    total: 9
+    conformance: SHOULD
+    justification: "GDS API standards and Technology Code of Practice both mandate REST conventions and versioning"
+
+  - id: ARC-004
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 0
+    total: 5
+    conformance: SHOULD
+    justification: "GDS Service Standard recommends documenting decisions; supports governance and onboarding. Elevated from COULD — critical for service assessment evidence."
+
+  - id: ARC-005
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 9
+    conformance: SHOULD
+    justification: "GDS and NCSC guidance on service resilience; high impact on service availability"
+
+  - id: ARC-006
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 0
+    total: 9
+    conformance: SHOULD
+    justification: "GDS Service Standard; critical services must be resilient to component failure"
+
+  - id: ARC-007
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 0
+      source_convergence: 2
+      enforceability: 1
+    total: 5
+    conformance: SHOULD
+    justification: "HO SEGAS and GDS API standards both require API documentation; OpenAPI enables automation. Elevated from COULD — multiple government frameworks mandate API documentation."
+
+  # === Data (DAT) ===
+
+  - id: DAT-001
+    factors:
+      legal_obligation: 2
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 0
+    total: 16
+    conformance: MUST
+    override: legal_mandate
+    justification: "Government Security Classifications policy (Cabinet Office mandatory requirement)"
+
+  - id: DAT-002
+    factors:
+      legal_obligation: 2
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 0
+    total: 16
+    conformance: MUST
+    override: legal_mandate
+    justification: "UK GDPR Article 5(1)(e) — storage limitation principle"
+
+  - id: DAT-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 14
+    conformance: MUST
+    justification: "NCSC and GDS both require tested disaster recovery; service outage is high impact"
+
+  - id: DAT-004
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 0
+    total: 8
+    conformance: SHOULD
+    justification: "Technology Code of Practice encourages open data; transparency obligation but not statutory for all data"
+
+  - id: DAT-005
+    factors:
+      legal_obligation: 2
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 17
+    conformance: MUST
+    override: legal_mandate
+    justification: "UK GDPR Article 30 — records of processing activities; audit trails required for accountability"
+
+  # === Emerging Technology (EMG) ===
+
+  - id: EMG-001
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 14
+    conformance: MUST
+    justification: "CDDO AI guidance and Technology Code of Practice; unreviewed AI code is a security and correctness risk"
+
+  - id: EMG-002
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 0
+    total: 10
+    conformance: SHOULD
+    justification: "CDDO AI guidance and EU AI Act (UK watching brief); transparency builds public trust"
+
+  - id: EMG-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 1
+    total: 13
+    conformance: MUST
+    justification: "CDDO AI guidance; unvalidated AI outputs risk misleading citizens. Elevated from SHOULD boundary — safety-critical context."
+
+  - id: EMG-004
+    factors:
+      legal_obligation: 1
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 0
+    total: 8
+    conformance: SHOULD
+    justification: "CDDO AI guidance; bias in training data can cause discriminatory outcomes in public services"
+
+  # === Engineering (ENG) ===
+
+  - id: ENG-001
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 0
+      source_convergence: 2
+      enforceability: 1
+    total: 10
+    conformance: MUST
+    justification: "Technology Code of Practice mandates open source by default; GDS Service Standard reinforces. Elevated from SHOULD — government policy expectation at spend control."
+
+  - id: ENG-002
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 1
+      source_convergence: 2
+      enforceability: 2
+    total: 13
+    conformance: MUST
+    justification: "Technology Code of Practice and GDS Service Standard; version control is foundational to all other standards"
+
+  - id: ENG-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "GDS Service Standard and DORA research; CI prevents regression and is a prerequisite for safe deployment"
+
+  - id: ENG-004
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 0
+    total: 5
+    conformance: SHOULD
+    justification: "GDS Service Standard; documentation supports onboarding and reduces key-person risk. Elevated from COULD — critical at service assessment."
+
+  - id: ENG-005
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 0
+    total: 5
+    conformance: SHOULD
+    justification: "Technology Code of Practice; unmanaged tech debt degrades service reliability. Elevated from COULD — governance expectation."
+
+  - id: ENG-006
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 0
+      source_convergence: 0
+      enforceability: 0
+    total: 2
+    conformance: COULD
+    justification: "GDS Service Standard mentions collaborative working; no mandate for specific practice"
+
+  - id: ENG-007
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 0
+    total: 3
+    conformance: SHOULD
+    justification: "DORA research shows review speed correlates with deployment frequency. Elevated from COULD — operational impact on team throughput."
+
+  - id: ENG-009
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 2
+      enforceability: 2
+    total: 8
+    conformance: SHOULD
+    justification: "HO SEGAS and NCSC supply chain guidance; immutable artefacts prevent tampering in deployment pipeline"
+
+  - id: ENG-010
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 7
+    conformance: SHOULD
+    justification: "HO SEGAS; signed commits provide non-repudiation and supply chain integrity"
+
+  - id: ENG-011
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 1
+      source_convergence: 2
+      enforceability: 1
+    total: 12
+    conformance: MUST
+    justification: "HO SEGAS and Technology Code of Practice; IaC enables reproducibility, audit, and disaster recovery. Elevated from SHOULD boundary — prerequisite for other MUST standards."
+
+  # === Operations (OPS) ===
+
+  - id: OPS-001
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "GDS Service Standard and NCSC; unmonitored services cannot meet availability or security obligations"
+
+  - id: OPS-002
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 4
+    conformance: SHOULD
+    justification: "DORA research shows deployment frequency correlates with stability. Elevated from COULD — measurable predictor of team performance."
+
+  - id: OPS-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 0
+    total: 13
+    conformance: MUST
+    justification: "GDS Service Standard mandates incident management; post-mortems prevent recurrence of high-impact failures"
+
+  - id: OPS-004
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 14
+    conformance: MUST
+    justification: "NCSC and GDS require tested DR plans; untested plans give false confidence during real incidents"
+
+  - id: OPS-005
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 4
+    conformance: SHOULD
+    justification: "DORA research; change failure rate is a key stability metric. Elevated from COULD — paired with OPS-002 for meaningful measurement."
+
+  - id: OPS-006
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "GDS Service Standard and NCSC; correlation IDs are essential for debugging distributed services and security incident investigation"
+
+  - id: OPS-007
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 0
+    total: 12
+    conformance: MUST
+    justification: "GDS Service Standard; services without defined support models leave citizens without recourse. Elevated from SHOULD boundary — duty of care."
+
+  - id: OPS-008
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 6
+    conformance: SHOULD
+    justification: "HO SEGAS recommends OpenTelemetry; vendor-neutral observability enables portability. Elevated from COULD — supports multi-supplier strategy."
+
+  - id: OPS-009
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 6
+    conformance: SHOULD
+    justification: "HO SEGAS; monitoring-as-code enables reproducibility and disaster recovery of observability stack. Elevated from COULD — supports ENG-011 (IaC)."
+
+  - id: OPS-010
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 0
+    total: 12
+    conformance: MUST
+    justification: "HO SEGAS; undocumented deployment strategies cause failures during handover and incident response. Elevated from SHOULD boundary — operational safety."
+
+  # === Security (SEC) ===
+
+  - id: SEC-001
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "NCSC, OWASP, and GDS all mandate HTTPS; unencrypted traffic exposes citizen data"
+
+  - id: SEC-002
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "OWASP Top 10 and NCSC supply chain guidance; known vulnerabilities are the most common attack vector"
+
+  - id: SEC-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "NCSC and OWASP; leaked secrets in source control are a critical and common breach vector"
+
+  - id: SEC-004
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "OWASP Top 10 A03 (Injection) and NCSC; input validation prevents injection attacks across all platforms"
+
+  - id: SEC-005
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 14
+    conformance: MUST
+    justification: "NCSC and OWASP; custom auth implementations are a major source of vulnerabilities"
+
+  - id: SEC-006
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 2
+    total: 11
+    conformance: SHOULD
+    override: security_floor
+    justification: "NCSC supply chain guidance; container images may contain known vulnerabilities. Security floor override applies."
+
+  - id: SEC-007
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 0
+    total: 13
+    conformance: MUST
+    justification: "NCSC mandates pen testing for government services; identifies vulnerabilities not caught by automation"
+
+  - id: SEC-008
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "NCSC and OWASP; rate limiting prevents denial of service and credential stuffing attacks"
+
+  - id: SEC-009
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 2
+    total: 14
+    conformance: MUST
+    justification: "OWASP security misconfiguration; permissive CORS allows cross-origin data theft"
+
+  - id: SEC-010
+    factors:
+      legal_obligation: 2
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 17
+    conformance: MUST
+    override: legal_mandate
+    justification: "UK GDPR Article 32 mandates appropriate security measures including encryption"
+
+  - id: SEC-011
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 0
+    total: 9
+    conformance: SHOULD
+    override: security_floor
+    justification: "HO SEGAS and NCSC; threat modelling identifies risks before they materialise. Security floor override applies."
+
+  # === Java (JV) ===
+
+  - id: JV-001
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 1
+    total: 2
+    conformance: SHOULD
+    justification: "Spring best practices; constructor injection improves testability and makes dependencies explicit. Elevated from COULD — strong community consensus."
+
+  - id: JV-002
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: SHOULD
+    justification: "Java best practices; System.out bypasses structured logging, hiding operational data. Elevated from COULD — implements OPS-006 for Java."
+
+  - id: JV-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "OWASP Top 10 A03 (Injection); parameterised queries are the primary defence against SQL injection in Java"
+
+  - id: JV-004
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 4
+    conformance: SHOULD
+    justification: "Spring best practices; @Valid provides declarative input validation. Elevated from COULD — implements SEC-004 for Spring."
+
+  - id: JV-005
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 1
+    total: 14
+    conformance: MUST
+    justification: "NCSC and OWASP; web services without security configuration are exposed to authentication bypass"
+
+  - id: JV-006
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: SHOULD
+    justification: "Java best practices; SLF4J provides abstraction over logging implementation. Elevated from COULD — implements OPS-006 logging facade requirement."
+
+  - id: JV-007
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 0
+      source_convergence: 0
+      enforceability: 1
+    total: 1
+    conformance: SHOULD
+    justification: "Java best practices; records reduce boilerplate and enforce immutability. Elevated from COULD — aligns with modern Java standards (17+)."
+
+  - id: JV-008
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 4
+    conformance: SHOULD
+    justification: "12-factor app principles; JSON logging enables log aggregation and search. Elevated from COULD — implements OPS-006 structured logging requirement."
+
+  # === Python (PY) ===
+
+  - id: PY-001
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: SHOULD
+    justification: "Python best practices; print() bypasses structured logging, hiding operational data. Elevated from COULD — implements OPS-006 for Python."
+
+  - id: PY-002
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 1
+    total: 2
+    conformance: SHOULD
+    justification: "Python best practices (PEP 484); type hints improve maintainability and catch errors early. Elevated from COULD — strong ecosystem support (mypy, pyright)."
+
+  - id: PY-003
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "OWASP Top 10 A03 (Injection); raw SQL construction is the primary SQL injection vector in Python"
+
+  - id: PY-004
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 2
+    total: 3
+    conformance: SHOULD
+    justification: "Python best practices (PEP 8); wildcard imports pollute namespace and hide dependencies. Elevated from COULD — easily enforced and prevents subtle bugs."
+
+  - id: PY-005
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "OWASP Top 10 A01 (Broken Access Control); disabling CSRF protection enables cross-site request forgery"
+
+  - id: PY-006
+    factors:
+      legal_obligation: 1
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 15
+    conformance: MUST
+    justification: "NCSC and OWASP; hardcoded secret keys enable session forgery and cryptographic bypass"
+
+  - id: PY-007
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 1
+    total: 8
+    conformance: SHOULD
+    override: security_floor
+    justification: "OWASP; ORM usage reduces injection risk compared to raw SQL. Security floor override applies."
+
+  - id: PY-008
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 2
+      source_convergence: 1
+      enforceability: 2
+    total: 9
+    conformance: MUST
+    justification: "Django deployment checklist; DEBUG=True exposes stack traces, settings, and SQL to attackers. Elevated from SHOULD — direct information disclosure vulnerability."
+
+  - id: PY-009
+    factors:
+      legal_obligation: 0
+      source_tier: 2
+      security_safety_impact: 2
+      source_convergence: 2
+      enforceability: 2
+    total: 12
+    conformance: MUST
+    justification: "NCSC supply chain security; unpinned dependencies can introduce compromised versions"
+
+  - id: PY-010
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 0
+      source_convergence: 0
+      enforceability: 1
+    total: 1
+    conformance: SHOULD
+    justification: "Python best practices; pathlib handles cross-platform paths correctly. Elevated from COULD — prevents subtle path-handling bugs."
+
+  # === TypeScript (TS) ===
+
+  - id: TS-001
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: MUST
+    justification: "TypeScript best practices; strict mode catches entire classes of bugs at compile time. Elevated from COULD — prerequisite for TS-002 and TS-003."
+
+  - id: TS-002
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: SHOULD
+    justification: "TypeScript best practices; 'any' defeats the type system and hides bugs. Elevated from COULD — undermines investment in TypeScript."
+
+  - id: TS-003
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 4
+    conformance: SHOULD
+    justification: "TypeScript best practices; untyped API responses are a common source of runtime errors. Elevated from COULD — safety at system boundary."
+
+  - id: TS-004
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: SHOULD
+    justification: "TypeScript best practices; console.log bypasses structured logging. Elevated from COULD — implements OPS-006 for TypeScript."
+
+  - id: TS-005
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 1
+    total: 4
+    conformance: SHOULD
+    justification: "React best practices; unhandled component errors crash entire UI trees. Elevated from COULD — user-facing impact."
+
+  - id: TS-006
+    factors:
+      legal_obligation: 0
+      source_tier: 1
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 7
+    conformance: MUST
+    justification: "12-factor app principles; apps that silently run with missing config cause data loss or security gaps. Elevated from SHOULD — fail-fast principle prevents silent misconfiguration."
+
+  - id: TS-007
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 0
+      source_convergence: 1
+      enforceability: 2
+    total: 3
+    conformance: SHOULD
+    justification: "TypeScript ESLint docs; consistent linting prevents common errors. Elevated from COULD — easily enforced, high value for low cost."
+
+  - id: TS-008
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 1
+      enforceability: 2
+    total: 5
+    conformance: MUST
+    justification: "TypeScript ESLint docs; @ts-ignore hides type errors that may indicate real bugs. Elevated from COULD — requiring justification is a safety valve."
+
+  # === Organisation Example (ORG) ===
+
+  - id: ORG-001
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 1
+      source_convergence: 0
+      enforceability: 1
+    total: 3
+    conformance: MUST
+    justification: "Internal organisational standard; approved libraries have been security-reviewed. Elevated from COULD — organisation-level mandate overrides formula for org-specific modules."
+
+  - id: ORG-002
+    factors:
+      legal_obligation: 0
+      source_tier: 0
+      security_safety_impact: 2
+      source_convergence: 0
+      enforceability: 1
+    total: 5
+    conformance: MUST
+    justification: "Internal organisational standard; .internal.gov.uk domain prevents accidental public exposure. Elevated from COULD — organisation-level mandate overrides formula for org-specific modules."

@@ -6,6 +6,14 @@ title: Engineering Standards
 <h1>UK Government Engineering Standards</h1>
 <p>Machine-readable, context-aware engineering standards for UK Government digital services.</p>
 
+<nav class="page-nav" aria-label="Framework pages">
+  <a href="{{ '/methodology/' | relative_url }}">Methodology</a> |
+  <a href="{{ '/classification-rubric/' | relative_url }}">Classification Rubric</a> |
+  <a href="{{ '/compliance-assessment/' | relative_url }}">Compliance Assessment</a> |
+  <a href="{{ '/sources/' | relative_url }}">Sources</a> |
+  <a href="{{ '/sources-graph/' | relative_url }}">Sources Graph</a>
+</nav>
+
 <div class="filters">
   <button class="filter-btn" onclick="clearAllFilters()" aria-label="Clear all filters" style="margin-bottom:12px;">Clear all filters</button>
 

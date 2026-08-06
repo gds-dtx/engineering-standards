@@ -49,6 +49,22 @@ layout: default
   </div>
 </article>
 
+{% if page.relates_to %}
+<div class="related-standards related-standards--cross-ref">
+  <h3>Related standards</h3>
+  <ul>
+    {% for rel_id in page.relates_to %}
+      {% assign rel_std = site.standards | where: "standard_id", rel_id | first %}
+      {% if rel_std %}
+      <li><a href="{{ rel_std.url | relative_url }}">{{ rel_std.standard_id }}: {{ rel_std.title }}</a></li>
+      {% else %}
+      <li>{{ rel_id }}</li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
 {% assign related = site.standards | where: "category", page.category %}
 {% assign related_filtered = related | where_exp: "s", "s.standard_id != page.standard_id" %}
 {% if related_filtered.size > 0 %}

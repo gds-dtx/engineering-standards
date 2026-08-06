@@ -489,3 +489,23 @@ button:focus-visible {
 .related-standards li {
   margin-bottom: 6px;
 }
+
+.related-standards--cross-ref {
+  border-left: 4px solid var(--govuk-blue);
+  padding-left: 16px;
+}
+
+/* Derivation table styling */
+.standard-body h2#derivation + table,
+.standard-body table:has(th:first-child:contains("Factor")) {
+  font-size: 0.9rem;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.standard-body h2#derivation + table td:nth-child(2) {
+  text-align: center;
+  font-weight: bold;
+  width: 60px;
+}
