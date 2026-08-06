@@ -1,6 +1,7 @@
 # UK Government Engineering Standards
 
-When writing code for UK Government digital services, proactively follow these standards without being asked. Don't wait for a compliance check to catch violations — write compliant code from the start.
+When writing code for UK Government digital services, follow these standards.
+Each rule traces to an authoritative framework (GDS Service Standard, NCSC, OWASP, WCAG, etc.).
 
 ## Always (all languages)
 
@@ -26,6 +27,15 @@ When writing code for UK Government digital services, proactively follow these s
 - Structured logging with correlation IDs (OPS-006)
 - Content written in plain English (ACC-003)
 - Audit trail for data changes (DAT-005)
+- Immutable build artefacts (ENG-009)
+- Signed commits on protected branches (ENG-010)
+- Infrastructure as Code (ENG-011)
+- Encryption at rest for sensitive data (SEC-010)
+- Threat modelling for new services (SEC-011)
+- OpenTelemetry as observability standard (OPS-008)
+- Monitoring configuration as code (OPS-009)
+- Documented deployment strategy (OPS-010)
+- API documented with OpenAPI specification (ARC-007)
 
 ## Python
 
@@ -63,8 +73,8 @@ When writing code for UK Government digital services, proactively follow these s
 
 ## Before finishing
 
-Ask yourself: would this code pass `python scripts/check_compliance.py`? If not, fix it now rather than letting CI catch it.
+Ask yourself: would this code pass `python scripts/check_compliance.py`? If not, fix it now.
 
 ## Source
 
-These standards are from the [UK Government Engineering Standards](https://github.com/gds-dtx/Engineering_standards) repository. Each rule traces back to an authoritative framework (GDS Service Standard, NCSC, OWASP, WCAG, etc.).
+From the [UK Government Engineering Standards](https://github.com/gds-dtx/Engineering_standards) repository.

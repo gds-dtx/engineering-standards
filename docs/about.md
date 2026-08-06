@@ -185,8 +185,8 @@ Government digital services affect millions. These standards ensure services are
     <p>Standards trace back to GDS Service Standard and NCSC</p>
   </div>
   <div class="role-card">
-    <h4>AI Agents</h4>
-    <p>Skill makes Claude write compliant code; MCP server for queries and checks</p>
+    <h4>AI Coding Tools</h4>
+    <p>Standards auto-loaded by Claude Code, Codex, Copilot, Cursor, Windsurf, and Kiro — zero config</p>
   </div>
 </div>
 
@@ -210,13 +210,13 @@ Government digital services affect millions. These standards ensure services are
   </div>
   <div class="adopt-step">
     <span class="adopt-step__number">4</span>
-    <h4>Add Claude Code skill</h4>
-    <p>AI writes compliant code from the start — no violations to fix after</p>
+    <h4>Open in your AI tool</h4>
+    <p>Claude Code, Codex, Copilot, Cursor, Windsurf, or Kiro — standards load automatically, no config needed</p>
   </div>
   <div class="adopt-step">
     <span class="adopt-step__number">5</span>
-    <h4>Connect MCP server</h4>
-    <p>AI agents query standards and check code in real time</p>
+    <h4>Connect MCP server (optional)</h4>
+    <p>AI agents query standards and check code in real time — works with any MCP-compatible client</p>
   </div>
 </div>
 

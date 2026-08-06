@@ -26,7 +26,7 @@ graph TB
         SCAFFOLD[Scaffold standard]
         VALIDATE[Run validation]
         BUILD_GRAPH[Rebuild graph]
-        BUILD_SKILL[Rebuild skill]
+        BUILD_ADAPTERS[Rebuild adapters]
         OPEN_PR[Open PR]
         POST_COMMENT[Post review comment]
         OPEN_ISSUE[Open issue]
@@ -34,7 +34,7 @@ graph TB
     end
 
     subgraph External
-        CLAUDE[Claude API]
+        LLM[LLM API<br/>Any provider]
         GH[GitHub API]
         SOURCES[Source URLs<br/>NCSC, OWASP, GDS...]
     end
@@ -45,11 +45,11 @@ graph TB
     MCP_REQ --> A4
     MANUAL --> A5
 
-    A1 --> CLAUDE
+    A1 --> LLM
     A1 --> SCAFFOLD
     A1 --> VALIDATE
     A1 --> BUILD_GRAPH
-    A1 --> BUILD_SKILL
+    A1 --> BUILD_ADAPTERS
     A1 --> OPEN_PR
 
     A2 --> SOURCES
@@ -60,7 +60,7 @@ graph TB
 
     A4 --> GENERATE_REPORT
 
-    A5 --> CLAUDE
+    A5 --> LLM
     A5 --> OPEN_ISSUE
 
     OPEN_PR --> GH
@@ -77,23 +77,23 @@ sequenceDiagram
     participant User
     participant GitHub
     participant Agent
-    participant Claude
+    participant LLM
     participant Repo
 
     User->>GitHub: Opens issue (free-text or template)
     GitHub->>Agent: Webhook trigger (label: new-standard)
-    Agent->>Claude: Interpret issue — extract intent, category, sources
-    Claude-->>Agent: Structured output (ID, module, conformance, sources, rationale)
+    Agent->>LLM: Interpret issue — extract intent, category, sources
+    LLM-->>Agent: Structured output (ID, module, conformance, sources, rationale)
     Agent->>Repo: Scaffold standard file (modules/*/standards/*.md)
     Agent->>Repo: Update index.yaml
     Agent->>Repo: Rebuild graph data
-    Agent->>Repo: Rebuild skill
+    Agent->>Repo: Rebuild adapters
     Agent->>Repo: Run validate_standards.py
     Agent->>GitHub: Open PR with all changes
     GitHub-->>User: PR ready for review
 ```
 
-**Requires:** `ANTHROPIC_API_KEY` repo secret
+**Requires:** `LLM_API_KEY` repo secret (any OpenAI-compatible or Anthropic-compatible provider)
 
 **Eliminates:** Manual multi-file creation, graph drift, forgotten index updates
 
@@ -179,14 +179,14 @@ sequenceDiagram
 sequenceDiagram
     participant User
     participant Agent
-    participant Claude
+    participant LLM
     participant Web
     participant GitHub
 
     User->>Agent: Manual trigger or schedule
     Agent->>Web: Search GDS blog, NCSC updates, CDDO announcements
-    Agent->>Claude: Summarise findings — what's new, what affects us
-    Claude-->>Agent: Summary + recommendations
+    Agent->>LLM: Summarise findings — what's new, what affects us
+    LLM-->>Agent: Summary + recommendations
     alt New guidance found
         Agent->>GitHub: Open issue with summary + proposed new standards
     else No changes
@@ -194,7 +194,7 @@ sequenceDiagram
     end
 ```
 
-**Requires:** `ANTHROPIC_API_KEY`, web access
+**Requires:** `LLM_API_KEY`, web access
 
 **Eliminates:** Missing new government guidance, reactive rather than proactive updates
 
@@ -202,7 +202,7 @@ sequenceDiagram
 
 ## Dependencies
 
-| Workflow | GitHub Token | Anthropic API Key | Web Access | MCP Server |
+| Workflow | GitHub Token | LLM API Key | Web Access | MCP Server |
 |----------|:---:|:---:|:---:|:---:|
 | 1. Standard Authoring | Yes | Yes | No | No |
 | 2. Source Monitoring | Yes | No | Yes | No |

@@ -28,15 +28,16 @@ Exposes the standards library to AI coding agents via the [Model Context Protoco
 pip install mcp
 ```
 
-### Configure in Claude Code
+### Configure in your AI tool
 
-Add to your Claude Code settings (`.claude/settings.json` or project-level):
+Any MCP-compatible client can connect. Examples:
 
+**Claude Code** (`.claude/settings.json`):
 ```json
 {
   "mcpServers": {
     "uk-gov-standards": {
-      "command": "python",
+      "command": "python3",
       "args": ["mcp-server/server.py"],
       "cwd": "/path/to/engineering_standards"
     }
@@ -44,13 +45,32 @@ Add to your Claude Code settings (`.claude/settings.json` or project-level):
 }
 ```
 
-### Configure in other MCP clients
-
-Any client that supports stdio transport can connect:
-
+**Cursor** (settings → MCP servers):
 ```json
 {
-  "command": "python",
+  "uk-gov-standards": {
+    "command": "python3",
+    "args": ["/path/to/engineering_standards/mcp-server/server.py"]
+  }
+}
+```
+
+**Kiro** (`.kiro/mcp.json`):
+```json
+{
+  "mcpServers": {
+    "uk-gov-standards": {
+      "command": "python3",
+      "args": ["mcp-server/server.py"]
+    }
+  }
+}
+```
+
+**Any stdio MCP client:**
+```json
+{
+  "command": "python3",
   "args": ["/path/to/engineering_standards/mcp-server/server.py"]
 }
 ```

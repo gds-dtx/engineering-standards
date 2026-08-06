@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - "modules/**"
+      - "adapters/**"
+      - "scripts/build_adapters.py"
       - "docs/sources-graph.md"
       - "scripts/validate_standards.py"
       - "scripts/trusted_sources.yaml"
@@ -36,12 +38,12 @@ jobs:
             exit 1
           fi
 
-      - name: Check skill is up to date
+      - name: Check adapters are up to date
         run: |
-          python scripts/build_skill.py
-          if [ -n "$(git diff --name-only .claude/skills/)" ]; then
-            echo "::error::Skill is stale. Run 'python scripts/build_skill.py' and commit."
-            git diff .claude/skills/
+          python scripts/build_adapters.py
+          if [ -n "$(git diff --name-only adapters/)" ]; then
+            echo "::error::Adapters are stale. Run 'python scripts/build_adapters.py' and commit."
+            git diff adapters/
             exit 1
           fi
 

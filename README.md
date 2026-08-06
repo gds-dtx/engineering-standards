@@ -4,7 +4,7 @@ Machine-readable, context-aware engineering standards for UK Government digital 
 
 > **Status: MVP / Draft** — not yet adopted by teams. Being developed in the open for feedback.
 >
-> **Browse the standards:** https://bv90dsit.github.io/Engineering_standards/about/
+> **Browse the standards:** https://gds-dtx.github.io/Engineering_standards/about/
 
 ```
 Layer 0 — Source frameworks (GDS, NCSC, DORA, OWASP, WCAG, etc.)
@@ -57,18 +57,22 @@ jobs:
       platform: python   # or java, typescript, any
 ```
 
-**3. Claude Code skill** — Claude follows standards proactively when writing code:
-```bash
-# Add the skill to your project
-mkdir -p .claude/skills
-curl -sL https://raw.githubusercontent.com/gds-dtx/Engineering_standards/main/.claude/skills/uk-gov-standards.md \
-  -o .claude/skills/uk-gov-standards.md
-```
-See [`.claude/skills/uk-gov-standards.md`](.claude/skills/uk-gov-standards.md) for what's included, and [`.claude/skills/README.md`](.claude/skills/README.md) for all available skills.
+**3. AI coding tool** — your AI writes compliant code from the start (zero config):
 
-**4. MCP server** — AI agents query standards and check code in real time ([details](mcp-server/README.md)):
+| Tool | What to do | Auto-reads |
+|------|-----------|------------|
+| **Claude Code** | Clone repo, open in Claude Code | `.claude/skills/` |
+| **Codex** | Clone repo, open in Codex | `AGENTS.md` |
+| **GitHub Copilot** | Clone repo, open in VS Code | `.github/copilot-instructions.md` |
+| **Cursor** | Clone repo, open in Cursor | `.cursorrules` |
+| **Windsurf** | Clone repo, open in Windsurf | `.windsurfrules` |
+| **Kiro** | Clone repo, open in Kiro | `.kiro/steering/` |
+
+All paths are symlinks to generated output in [`adapters/`](adapters/README.md). No API keys needed.
+
+**4. MCP server** (optional) — AI agents query standards and check code in real time ([details](mcp-server/README.md)):
 ```json
-{"mcpServers": {"uk-gov-standards": {"command": "python", "args": ["mcp-server/server.py"]}}}
+{"mcpServers": {"uk-gov-standards": {"command": "python3", "args": ["mcp-server/server.py"]}}}
 ```
 
 ## Modules
@@ -108,7 +112,7 @@ See [modules/README.md](modules/README.md) for how to create your own.
 | [docs/testing.md](docs/testing.md) | Test strategy and CI pipelines |
 | [docs/exemptions.md](docs/exemptions.md) | Waiver process for MUST standards |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to add a standard |
-| [.claude/skills/uk-gov-standards.md](.claude/skills/uk-gov-standards.md) | Claude Code skill — AI writes compliant code proactively |
+| [adapters/README.md](adapters/README.md) | Multi-provider AI tool adapters (Claude, Codex, Copilot, Cursor, Windsurf, Kiro) |
 | [mcp-server/README.md](mcp-server/README.md) | MCP server for AI agents — tools, resources, setup |
 | [SECURITY.md](SECURITY.md) | Trust model, permissions, vulnerability reporting |
 | [CHANGELOG.md](CHANGELOG.md) | Release history |

@@ -1,0 +1,1 @@
+adapters/canonical/standards-full.md
