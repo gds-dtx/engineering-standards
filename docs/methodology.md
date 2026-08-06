@@ -362,6 +362,8 @@ Only authoritative and established sources can back a standard. We reject librar
   </div>
 </div>
 
+> **See also:** The [Classification Rubric](/classification-rubric/) documents the scoring matrix used to determine whether a standard is MUST, SHOULD, or COULD based on these source tiers and other factors.
+
 ## How We Decide What to Trust
 
 Four questions determine whether a source qualifies:

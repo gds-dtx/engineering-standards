@@ -7,7 +7,9 @@ on:
       - "adapters/**"
       - "scripts/build_adapters.py"
       - "docs/sources-graph.md"
+      - "docs/_data/derivations.yaml"
       - "scripts/validate_standards.py"
+      - "scripts/validate_derivations.py"
       - "scripts/trusted_sources.yaml"
       - "scripts/update_counts.py"
       - "scripts/check_graph_sync.py"
@@ -46,6 +48,9 @@ jobs:
             git diff adapters/
             exit 1
           fi
+
+      - name: Validate derivation scores
+        run: python scripts/validate_derivations.py
 
       - name: Check sources graph is in sync
         run: python scripts/check_graph_sync.py

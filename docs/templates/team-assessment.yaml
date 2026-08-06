@@ -1,0 +1,318 @@
+# UK Government Engineering Standards — Team Compliance Assessment
+#
+# Copy this file into your repository and complete the assessment.
+# See https://gds-dtx.github.io/engineering-standards/compliance-assessment/ for guidance.
+#
+# Fields:
+#   id:               Standard identifier (e.g. SEC-001)
+#   level:            Maturity level (0=Not addressed, 1=Aware, 2=Implemented, 3=Embedded)
+#   evidence:         Brief description of evidence or link to artefact
+#   assessor:         Name of person completing the assessment
+#   date:             Date of assessment (YYYY-MM-DD)
+#   exempt:           (optional) true if formally exempted
+#   exemption_adr:    (optional) Path to ADR documenting the exemption
+#   exemption_reason: (optional) Brief reason for exemption
+#   review_date:      (optional) Date to re-assess this standard
+#   notes:            (optional) Additional context
+
+service_name: ""
+team: ""
+assessment_date: ""
+assessed_by: ""
+
+# Applicable platform(s) — determines which language-specific standards apply
+# Values: any, python, java, typescript (comma-separated for multiple)
+platforms: "any"
+
+standards:
+
+  # === Security (SEC) ===
+  - id: SEC-001
+    level:
+    evidence: ""
+
+  - id: SEC-002
+    level:
+    evidence: ""
+
+  - id: SEC-003
+    level:
+    evidence: ""
+
+  - id: SEC-004
+    level:
+    evidence: ""
+
+  - id: SEC-005
+    level:
+    evidence: ""
+
+  - id: SEC-006
+    level:
+    evidence: ""
+
+  - id: SEC-007
+    level:
+    evidence: ""
+
+  - id: SEC-008
+    level:
+    evidence: ""
+
+  - id: SEC-009
+    level:
+    evidence: ""
+
+  - id: SEC-010
+    level:
+    evidence: ""
+
+  - id: SEC-011
+    level:
+    evidence: ""
+
+  # === Engineering (ENG) ===
+  - id: ENG-001
+    level:
+    evidence: ""
+
+  - id: ENG-002
+    level:
+    evidence: ""
+
+  - id: ENG-003
+    level:
+    evidence: ""
+
+  - id: ENG-004
+    level:
+    evidence: ""
+
+  - id: ENG-005
+    level:
+    evidence: ""
+
+  - id: ENG-006
+    level:
+    evidence: ""
+
+  - id: ENG-007
+    level:
+    evidence: ""
+
+  - id: ENG-009
+    level:
+    evidence: ""
+
+  - id: ENG-010
+    level:
+    evidence: ""
+
+  - id: ENG-011
+    level:
+    evidence: ""
+
+  # === Architecture (ARC) ===
+  - id: ARC-001
+    level:
+    evidence: ""
+
+  - id: ARC-002
+    level:
+    evidence: ""
+
+  - id: ARC-003
+    level:
+    evidence: ""
+
+  - id: ARC-004
+    level:
+    evidence: ""
+
+  - id: ARC-005
+    level:
+    evidence: ""
+
+  - id: ARC-006
+    level:
+    evidence: ""
+
+  - id: ARC-007
+    level:
+    evidence: ""
+
+  # === Operations (OPS) ===
+  - id: OPS-001
+    level:
+    evidence: ""
+
+  - id: OPS-002
+    level:
+    evidence: ""
+
+  - id: OPS-003
+    level:
+    evidence: ""
+
+  - id: OPS-004
+    level:
+    evidence: ""
+
+  - id: OPS-005
+    level:
+    evidence: ""
+
+  - id: OPS-006
+    level:
+    evidence: ""
+
+  - id: OPS-007
+    level:
+    evidence: ""
+
+  - id: OPS-008
+    level:
+    evidence: ""
+
+  - id: OPS-009
+    level:
+    evidence: ""
+
+  - id: OPS-010
+    level:
+    evidence: ""
+
+  # === Data (DAT) ===
+  - id: DAT-001
+    level:
+    evidence: ""
+
+  - id: DAT-002
+    level:
+    evidence: ""
+
+  - id: DAT-003
+    level:
+    evidence: ""
+
+  - id: DAT-004
+    level:
+    evidence: ""
+
+  - id: DAT-005
+    level:
+    evidence: ""
+
+  # === Accessibility (ACC) ===
+  - id: ACC-001
+    level:
+    evidence: ""
+
+  - id: ACC-002
+    level:
+    evidence: ""
+
+  - id: ACC-003
+    level:
+    evidence: ""
+
+  # === Emerging Technology (EMG) ===
+  - id: EMG-001
+    level:
+    evidence: ""
+
+  - id: EMG-002
+    level:
+    evidence: ""
+
+  - id: EMG-003
+    level:
+    evidence: ""
+
+  - id: EMG-004
+    level:
+    evidence: ""
+
+  # === Python (uncomment if platforms includes python) ===
+  # - id: PY-001
+  #   level:
+  #   evidence: ""
+  # - id: PY-002
+  #   level:
+  #   evidence: ""
+  # - id: PY-003
+  #   level:
+  #   evidence: ""
+  # - id: PY-004
+  #   level:
+  #   evidence: ""
+  # - id: PY-005
+  #   level:
+  #   evidence: ""
+  # - id: PY-006
+  #   level:
+  #   evidence: ""
+  # - id: PY-007
+  #   level:
+  #   evidence: ""
+  # - id: PY-008
+  #   level:
+  #   evidence: ""
+  # - id: PY-009
+  #   level:
+  #   evidence: ""
+  # - id: PY-010
+  #   level:
+  #   evidence: ""
+
+  # === Java (uncomment if platforms includes java) ===
+  # - id: JV-001
+  #   level:
+  #   evidence: ""
+  # - id: JV-002
+  #   level:
+  #   evidence: ""
+  # - id: JV-003
+  #   level:
+  #   evidence: ""
+  # - id: JV-004
+  #   level:
+  #   evidence: ""
+  # - id: JV-005
+  #   level:
+  #   evidence: ""
+  # - id: JV-006
+  #   level:
+  #   evidence: ""
+  # - id: JV-007
+  #   level:
+  #   evidence: ""
+  # - id: JV-008
+  #   level:
+  #   evidence: ""
+
+  # === TypeScript (uncomment if platforms includes typescript) ===
+  # - id: TS-001
+  #   level:
+  #   evidence: ""
+  # - id: TS-002
+  #   level:
+  #   evidence: ""
+  # - id: TS-003
+  #   level:
+  #   evidence: ""
+  # - id: TS-004
+  #   level:
+  #   evidence: ""
+  # - id: TS-005
+  #   level:
+  #   evidence: ""
+  # - id: TS-006
+  #   level:
+  #   evidence: ""
+  # - id: TS-007
+  #   level:
+  #   evidence: ""
+  # - id: TS-008
+  #   level:
+  #   evidence: ""
