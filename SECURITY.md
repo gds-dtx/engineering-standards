@@ -19,7 +19,7 @@ This repo contains engineering standards (markdown files), Python scripts (query
 
 If you discover a security issue in this repository:
 
-1. Open a [GitHub Issue](https://github.com/bv90dsit/Engineering_standards/issues/new) with the label `security`
+1. Open a [GitHub Issue](https://github.com/gds-dtx/Engineering_standards/issues/new) with the label `security`
 2. Include: description, steps to reproduce, affected versions
 
 This is a best-endeavour, community-maintained project with no SLA. Issues are triaged as soon as practically possible.
@@ -94,7 +94,7 @@ All scripts:
 
 Each release includes a machine-readable inventory of all dependencies:
 
-- **Where to find it:** [GitHub Releases](https://github.com/bv90dsit/Engineering_standards/releases) → download `sbom-python-{version}.json`
+- **Where to find it:** [GitHub Releases](https://github.com/gds-dtx/Engineering_standards/releases) → download `sbom-python-{version}.json`
 - **Format:** CycloneDX 1.5 (JSON)
 - **What it lists:** every Python package name and version used at release time
 - **Use case:** search for a CVE to check if this repo is affected

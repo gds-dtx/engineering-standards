@@ -23,7 +23,7 @@ Layer 4 — Consumers (CI/CD, VS Code extension, onboarding, MCP server)
 ### Auto mode
 
 ```bash
-git clone https://github.com/bv90dsit/Engineering_standards.git
+git clone https://github.com/gds-dtx/Engineering_standards.git
 cd Engineering_standards && pip install pyyaml
 
 python scripts/suggest_standards.py --repo-path /path/to/your-service
@@ -51,7 +51,7 @@ code --install-extension uk-gov-engineering-standards-1.1.0.vsix
 # .github/workflows/standards.yml
 jobs:
   compliance:
-    uses: bv90dsit/Engineering_standards/.github/workflows/compliance.yml@v1.1.0
+    uses: gds-dtx/Engineering_standards/.github/workflows/compliance.yml@v1.1.0
     with:
       role: engineer
       platform: python   # or java, typescript, any
@@ -61,7 +61,7 @@ jobs:
 ```bash
 # Add the skill to your project
 mkdir -p .claude/skills
-curl -sL https://raw.githubusercontent.com/bv90dsit/Engineering_standards/main/.claude/skills/uk-gov-standards.md \
+curl -sL https://raw.githubusercontent.com/gds-dtx/Engineering_standards/main/.claude/skills/uk-gov-standards.md \
   -o .claude/skills/uk-gov-standards.md
 ```
 See [`.claude/skills/uk-gov-standards.md`](.claude/skills/uk-gov-standards.md) for what's included, and [`.claude/skills/README.md`](.claude/skills/README.md) for all available skills.
@@ -131,6 +131,6 @@ All changes require a PR. CI must pass. 1 maintainer approval required.
 | PR + CI + approval | ✅ Enforced |
 | Force pushes | ❌ Blocked |
 | Trusted sources gate | ✅ [allowlist](scripts/trusted_sources.yaml) |
-| Versioned releases | ✅ [v1.1.0](https://github.com/bv90dsit/Engineering_standards/releases/tag/v1.1.0) |
+| Versioned releases | ✅ [v1.1.0](https://github.com/gds-dtx/Engineering_standards/releases/tag/v1.1.0) |
 
 See [docs/versioning.md](docs/versioning.md) for release policy.

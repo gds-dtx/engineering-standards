@@ -10,7 +10,7 @@ pip install .  # from repo root
 
 Or add to your requirements:
 ```
-git+https://github.com/bv90dsit/Engineering_standards.git
+git+https://github.com/gds-dtx/Engineering_standards.git
 ```
 
 ## Usage

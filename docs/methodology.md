@@ -489,6 +489,6 @@ When multiple frameworks cover the same concern, we combine their strengths foll
   <p>See every source we reference, how standards connect to them, and how to propose new ones.</p>
   <div class="method-cta__links">
     <a href="{{ '/sources-graph' | relative_url }}" class="method-cta__link method-cta__link--primary">Source Graph</a>
-    <a href="https://github.com/bv90dsit/Engineering_standards/blob/main/docs/sources.md" class="method-cta__link method-cta__link--secondary">Full Sources List</a>
+    <a href="https://github.com/gds-dtx/Engineering_standards/blob/main/docs/sources.md" class="method-cta__link method-cta__link--secondary">Full Sources List</a>
   </div>
 </div>

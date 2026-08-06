@@ -52,7 +52,7 @@ Hovering any diagnostic shows the standard ID — click it to read the full stan
 
 ### For engineers (one command)
 
-Download the `.vsix` from the [latest release](https://github.com/bv90dsit/Engineering_standards/releases/latest), then:
+Download the `.vsix` from the [latest release](https://github.com/gds-dtx/Engineering_standards/releases/latest), then:
 
 ```bash
 code --install-extension uk-gov-engineering-standards-1.1.0.vsix

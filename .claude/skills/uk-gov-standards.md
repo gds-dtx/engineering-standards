@@ -67,4 +67,4 @@ Ask yourself: would this code pass `python scripts/check_compliance.py`? If not,
 
 ## Source
 
-These standards are from the [UK Government Engineering Standards](https://github.com/bv90dsit/Engineering_standards) repository. Each rule traces back to an authoritative framework (GDS Service Standard, NCSC, OWASP, WCAG, etc.).
+These standards are from the [UK Government Engineering Standards](https://github.com/gds-dtx/Engineering_standards) repository. Each rule traces back to an authoritative framework (GDS Service Standard, NCSC, OWASP, WCAG, etc.).
