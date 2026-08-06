@@ -299,11 +299,11 @@ derivations:
   - id: ENG-007
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 0
-    total: 3
+    total: 5
     conformance: SHOULD
     justification: "DORA research shows review speed correlates with deployment frequency. Elevated from COULD — operational impact on team throughput."
 
@@ -356,11 +356,11 @@ derivations:
   - id: OPS-002
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 1
-    total: 4
+    total: 6
     conformance: SHOULD
     justification: "DORA research shows deployment frequency correlates with stability. Elevated from COULD — measurable predictor of team performance."
 
@@ -389,11 +389,11 @@ derivations:
   - id: OPS-005
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 1
-    total: 4
+    total: 6
     conformance: SHOULD
     justification: "DORA research; change failure rate is a key stability metric. Elevated from COULD — paired with OPS-002 for meaningful measurement."
 
@@ -583,22 +583,22 @@ derivations:
   - id: JV-001
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 0
       source_convergence: 1
       enforceability: 1
-    total: 2
+    total: 4
     conformance: SHOULD
     justification: "Spring best practices; constructor injection improves testability and makes dependencies explicit. Elevated from COULD — strong community consensus."
 
   - id: JV-002
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: SHOULD
     justification: "Java best practices; System.out bypasses structured logging, hiding operational data. Elevated from COULD — implements OPS-006 for Java."
 
@@ -616,11 +616,11 @@ derivations:
   - id: JV-004
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 1
-    total: 4
+    total: 6
     conformance: SHOULD
     justification: "Spring best practices; @Valid provides declarative input validation. Elevated from COULD — implements SEC-004 for Spring."
 
@@ -638,33 +638,33 @@ derivations:
   - id: JV-006
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: SHOULD
     justification: "Java best practices; SLF4J provides abstraction over logging implementation. Elevated from COULD — implements OPS-006 logging facade requirement."
 
   - id: JV-007
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 0
       source_convergence: 0
       enforceability: 1
-    total: 1
+    total: 3
     conformance: SHOULD
     justification: "Java best practices; records reduce boilerplate and enforce immutability. Elevated from COULD — aligns with modern Java standards (17+)."
 
   - id: JV-008
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 1
-    total: 4
+    total: 6
     conformance: SHOULD
     justification: "12-factor app principles; JSON logging enables log aggregation and search. Elevated from COULD — implements OPS-006 structured logging requirement."
 
@@ -673,22 +673,22 @@ derivations:
   - id: PY-001
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: SHOULD
     justification: "Python best practices; print() bypasses structured logging, hiding operational data. Elevated from COULD — implements OPS-006 for Python."
 
   - id: PY-002
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 0
       source_convergence: 1
       enforceability: 1
-    total: 2
+    total: 4
     conformance: SHOULD
     justification: "Python best practices (PEP 484); type hints improve maintainability and catch errors early. Elevated from COULD — strong ecosystem support (mypy, pyright)."
 
@@ -706,11 +706,11 @@ derivations:
   - id: PY-004
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 0
       source_convergence: 1
       enforceability: 2
-    total: 3
+    total: 5
     conformance: SHOULD
     justification: "Python best practices (PEP 8); wildcard imports pollute namespace and hide dependencies. Elevated from COULD — easily enforced and prevents subtle bugs."
 
@@ -773,11 +773,11 @@ derivations:
   - id: PY-010
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 0
       source_convergence: 0
       enforceability: 1
-    total: 1
+    total: 3
     conformance: SHOULD
     justification: "Python best practices; pathlib handles cross-platform paths correctly. Elevated from COULD — prevents subtle path-handling bugs."
 
@@ -786,55 +786,55 @@ derivations:
   - id: TS-001
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: MUST
     justification: "TypeScript best practices; strict mode catches entire classes of bugs at compile time. Elevated from COULD — prerequisite for TS-002 and TS-003."
 
   - id: TS-002
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: SHOULD
     justification: "TypeScript best practices; 'any' defeats the type system and hides bugs. Elevated from COULD — undermines investment in TypeScript."
 
   - id: TS-003
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 1
-    total: 4
+    total: 6
     conformance: SHOULD
     justification: "TypeScript best practices; untyped API responses are a common source of runtime errors. Elevated from COULD — safety at system boundary."
 
   - id: TS-004
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: SHOULD
     justification: "TypeScript best practices; console.log bypasses structured logging. Elevated from COULD — implements OPS-006 for TypeScript."
 
   - id: TS-005
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 1
-    total: 4
+    total: 6
     conformance: SHOULD
     justification: "React best practices; unhandled component errors crash entire UI trees. Elevated from COULD — user-facing impact."
 
@@ -852,22 +852,22 @@ derivations:
   - id: TS-007
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 0
       source_convergence: 1
       enforceability: 2
-    total: 3
+    total: 5
     conformance: SHOULD
     justification: "TypeScript ESLint docs; consistent linting prevents common errors. Elevated from COULD — easily enforced, high value for low cost."
 
   - id: TS-008
     factors:
       legal_obligation: 0
-      source_tier: 0
+      source_tier: 1
       security_safety_impact: 1
       source_convergence: 1
       enforceability: 2
-    total: 5
+    total: 7
     conformance: MUST
     justification: "TypeScript ESLint docs; @ts-ignore hides type errors that may indicate real bugs. Elevated from COULD — requiring justification is a safety valve."
 

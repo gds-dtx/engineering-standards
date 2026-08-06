@@ -15,7 +15,7 @@ Each standard is assessed against five factors. Each factor receives a score of 
 | Factor | Weight | 0 | 1 | 2 |
 |--------|:------:|---|---|---|
 | **Legal/regulatory obligation** | 3 | No legal basis | Implied by regulation or statutory guidance | Directly mandated by UK legislation or statutory instrument |
-| **Source tier** | 2 | Tier 2 only (industry best practice) | Tier 1 supports (authoritative, not sole basis) | Tier 1 primary (the core authoritative source) |
+| **Source tier** | 2 | No established source | Tier 2 (established industry practice: DORA, framework docs, PEPs) | Tier 1 (authoritative: government bodies, legislation, international standards) |
 | **Security/safety impact** | 2 | Low (developer experience, code quality) | Medium (operational risk, data quality) | High (confidentiality breach, safety risk, service outage) |
 | **Source convergence** | 1 | Single source cites this requirement | Two independent sources agree | Three or more authoritative sources mandate it |
 | **Enforceability** | 1 | Manual only (ways-of-working) | Partially automatable (peer review + periodic audit) | Fully automatable (CI/CD) |
@@ -42,8 +42,9 @@ Two situations override the scoring formula:
 
 The tier system is defined in the [methodology](/methodology/) page:
 
-- **Tier 1 — Authoritative:** Government bodies, legislation, international standards bodies (NCSC, OWASP, W3C, NIST, ISO, UK legislation)
-- **Tier 2 — Established:** Industry research, official framework documentation (DORA, Google SRE, Django docs, Spring Framework, Python PEPs)
+- **Tier 1 — Authoritative (score 2):** Government bodies, legislation, international standards bodies (NCSC, OWASP, W3C, NIST, ISO, UK legislation)
+- **Tier 2 — Established (score 1):** Industry research, official framework documentation (DORA, Google SRE, Django docs, Spring Framework, Python PEPs)
+- **No established source (score 0):** Internal standards or team conventions with no external backing
 
 ## How to Read a Derivation
 
